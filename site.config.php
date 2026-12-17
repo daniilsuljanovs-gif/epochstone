@@ -47,7 +47,7 @@ return [
 
     // Address the emails are sent from (domain of the site).
     'mail_from' => [
-        'address' => 'no-reply@epoch-stone.com',
+        'address' => 'info@epoch-stone.com',
         'name' => 'Epochstone',
     ],
 
