@@ -27,7 +27,7 @@ return [
     'tagline' => 'One stone. Twenty ages. Keep striking.',
 
     // Domain without protocol. new-site.ps1 replaces it.
-    'domain' => 'epochstone-game.com',
+    'domain' => 'epoch-stone.com',
 
     // Seller. Must match the acquirer application letter for letter.
     'company' => [
@@ -40,14 +40,14 @@ return [
 
     // Support contacts. The email must be on the site domain.
     'support' => [
-        'email' => 'info@epochstone-game.com',
+        'email' => 'info@epoch-stone.com',
         'hours' => 'Monday to Friday, 09:00 to 18:00 (CET)',
         'reply_within' => '2 business days',
     ],
 
     // Address the emails are sent from (domain of the site).
     'mail_from' => [
-        'address' => 'no-reply@epochstone-game.com',
+        'address' => 'no-reply@epoch-stone.com',
         'name' => 'Epochstone',
     ],
 
@@ -193,7 +193,7 @@ return [
     ],
 
     // Text on the cardholder statement.
-    'descriptor' => 'EPOCHSTONE-GAME.COM',
+    'descriptor' => 'EPOCH-STONE.COM',
 
     // Payment driver: demo (test page, no real money) or the provider driver later.
     'payment' => [
@@ -343,7 +343,7 @@ return [
 
     // Test account for the acquirer reviewer (created by the seeder).
     'reviewer' => [
-        'email' => env('REVIEWER_EMAIL', 'reviewer@epochstone-game.com'),
+        'email' => env('REVIEWER_EMAIL', 'reviewer@epoch-stone.com'),
         'password' => env('REVIEWER_PASSWORD'), // only in .env
     ],
 ];

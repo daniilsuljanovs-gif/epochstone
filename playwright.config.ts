@@ -43,7 +43,7 @@ export default defineConfig({
             PAYMENT_DRIVER: 'demo',
             REVIEWER_PASSWORD: process.env.REVIEWER_PASSWORD,
             // the default from site.config.php, which the specs read; the shared login in .env stays out of e2e
-            REVIEWER_EMAIL: 'reviewer@epochstone-game.com',
+            REVIEWER_EMAIL: 'reviewer@epoch-stone.com',
         },
     },
 });
