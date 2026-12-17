@@ -12,11 +12,16 @@ type Cleanup = () => void;
 
 export function startHomeMotion(): Cleanup {
     const root = document.documentElement;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    if (
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        !('IntersectionObserver' in window)
+    ) {
         return () => {};
     }
 
-    const items = Array.from(document.querySelectorAll<HTMLElement>('main .dig'));
+    const items = Array.from(
+        document.querySelectorAll<HTMLElement>('main .dig'),
+    );
     // whatever is already on screen stays as it is; only what is below gets dug out
     const fold = window.innerHeight;
     for (const el of items) {
@@ -55,10 +60,15 @@ export function startHomeMotion(): Cleanup {
     window.addEventListener('scroll', onScroll, { passive: true });
     check();
 
-    const plates = Array.from(document.querySelectorAll<HTMLElement>('main .pl'));
+    const plates = Array.from(
+        document.querySelectorAll<HTMLElement>('main .pl'),
+    );
     const loops = new IntersectionObserver((entries) => {
         for (const entry of entries) {
-            (entry.target as HTMLElement).toggleAttribute('data-off', !entry.isIntersecting);
+            (entry.target as HTMLElement).toggleAttribute(
+                'data-off',
+                !entry.isIntersecting,
+            );
         }
     });
     plates.forEach((el) => loops.observe(el));

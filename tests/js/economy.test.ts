@@ -61,7 +61,10 @@ describe('damage', () => {
         expect(clickDamage(0, 1, 0, NO_MODS)).toBe(1);
         expect(clickDamage(25, 1, 0, NO_MODS)).toBe(52); // 26 * 2^1
         expect(clickDamage(0, 1, 0, NO_MODS, {}, 1000)).toBe(11); // + 1% of DPS
-        expect(clickDamage(0, 1, 0, { ...NO_MODS, grip: 2 })).toBeCloseTo(1.5, 9); // Hardened Grip +25% per level
+        expect(clickDamage(0, 1, 0, { ...NO_MODS, grip: 2 })).toBeCloseTo(
+            1.5,
+            9,
+        ); // Hardened Grip +25% per level
     });
 
     it('Echo multiplier and Long Memory', () => {
@@ -84,7 +87,9 @@ describe('ages', () => {
         expect(echoGain(1, 950000, NO_MODS)).toBe(2);
         expect(echoGain(1, 3800000, NO_MODS)).toBe(4); // 4x Crust doubles
         expect(echoGain(10, crust(10), NO_MODS)).toBe(30); // 20 + 50% Heart Seam
-        expect(echoGain(1, 950000, { ...NO_MODS, perk: 'echo_chamber' })).toBe(2); // floor(2.2)
+        expect(echoGain(1, 950000, { ...NO_MODS, perk: 'echo_chamber' })).toBe(
+            2,
+        ); // floor(2.2)
     });
 
     it('Head Start', () => {
@@ -96,8 +101,12 @@ describe('ages', () => {
 describe('offline, rank, numbers', () => {
     it('offline work is capped and halved', () => {
         expect(offlineDamage(100, 3 * 3600, NO_MODS)).toBe(360000); // cap 2 h, 50%
-        expect(offlineCapSeconds({ ...NO_MODS, night_shift: 5 })).toBe(12 * 3600);
-        expect(offlineDamage(100, 3600, { ...NO_MODS, perk: 'patient_stone' })).toBe(270000);
+        expect(offlineCapSeconds({ ...NO_MODS, night_shift: 5 })).toBe(
+            12 * 3600,
+        );
+        expect(
+            offlineDamage(100, 3600, { ...NO_MODS, perk: 'patient_stone' }),
+        ).toBe(270000);
     });
 
     it('Guild Rank', () => {

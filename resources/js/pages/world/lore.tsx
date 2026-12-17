@@ -255,9 +255,7 @@ function AgesReference({
             `${age.n}. ${age.name}`,
             age.tool,
             age.workers.join(', '),
-            age.opens
-                ? (guide.events[age.opens] ?? age.opens)
-                : guide.no_event,
+            age.opens ? (guide.events[age.opens] ?? age.opens) : guide.no_event,
         ],
     }));
     rows.push({ key: 'deep', cells: guide.deep_row });

@@ -130,7 +130,10 @@ export type EpochContent = {
         italic: string;
         entry: string;
         steps: { title: string; time: string; text: string }[];
-        scene: Record<'crust' | 'dps' | 'fault' | 'echoes' | 'break' | 'specimen', string>;
+        scene: Record<
+            'crust' | 'dps' | 'fault' | 'echoes' | 'break' | 'specimen',
+            string
+        >;
         controls_title: string;
         controls: { title: string; text: string }[];
     };
@@ -246,7 +249,13 @@ export type HeroMedia = {
     /** Dark hills laid over the sky (srcset). */
     hills?: string | null;
     /** The stone the visitor strikes. */
-    stone?: { avif: string | null; webp: string | null; src: string; sizes: string; alt: string } | null;
+    stone?: {
+        avif: string | null;
+        webp: string | null;
+        src: string;
+        sizes: string;
+        alt: string;
+    } | null;
     /** srcset of the later stages of the stone, by key (stone-crack-1, stone-crack-2, stone-heart). */
     stages?: Record<string, string>;
     gameplay?: {
@@ -274,7 +283,10 @@ export function listJoin(words: string[]): string {
 }
 
 /** Replaces {key} with values[key] in every string of a content object (keeps its shape). */
-export function fillDeep<T>(value: T, values: Record<string, string | number>): T {
+export function fillDeep<T>(
+    value: T,
+    values: Record<string, string | number>,
+): T {
     if (typeof value === 'string') {
         return value.replace(/\{(\w+)\}/g, (all, key: string) =>
             values[key] !== undefined ? String(values[key]) : all,
@@ -314,7 +326,9 @@ export function layerTop(epoch: EpochData, layer: number): number {
         return age.top_m;
     }
 
-    return bottomOf(epoch) + (layer - epoch.ages.length - 1) * deepMetres(epoch);
+    return (
+        bottomOf(epoch) + (layer - epoch.ages.length - 1) * deepMetres(epoch)
+    );
 }
 
 /** "−3 950 m" with a real minus sign. */
@@ -367,7 +381,11 @@ export function roman(n: number): string {
 }
 
 /** Name of a layer for plate heads and the rail: "Surface", "Age 3 · Age of Copper", "Deep 24". */
-export function layerName(epoch: EpochData, layer: number, scroll: EpochContent['scroll']): string {
+export function layerName(
+    epoch: EpochData,
+    layer: number,
+    scroll: EpochContent['scroll'],
+): string {
     if (layer <= 0) {
         return scroll.surface;
     }

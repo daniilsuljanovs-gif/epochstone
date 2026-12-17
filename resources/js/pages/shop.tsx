@@ -25,7 +25,10 @@ export default function Shop({
 
     return (
         <>
-            <PageHead title={copy.title} description={fill(copy.meta_description)} />
+            <PageHead
+                title={copy.title}
+                description={fill(copy.meta_description)}
+            />
             <div className="relative isolate overflow-hidden border-b border-edge scene-sky">
                 <picture>
                     <img

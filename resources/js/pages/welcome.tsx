@@ -1,13 +1,31 @@
 import { usePage } from '@inertiajs/react';
 import { startTransition, useEffect, useMemo, useState } from 'react';
 import Column from '@/components/epoch/column';
-import { RelicHall, RivalStandards, ToolCabinet, ViewingWindow } from '@/components/epoch/exhibits';
+import {
+    RelicHall,
+    RivalStandards,
+    ToolCabinet,
+    ViewingWindow,
+} from '@/components/epoch/exhibits';
 import EpochHero from '@/components/epoch/hero';
 import Journal from '@/components/epoch/journal';
-import { DepthBoard, FaqIndex, FinalHeart, ProgressRulers, SeasonGrid, StoreTags } from '@/components/epoch/ledger';
+import {
+    DepthBoard,
+    FaqIndex,
+    FinalHeart,
+    ProgressRulers,
+    SeasonGrid,
+    StoreTags,
+} from '@/components/epoch/ledger';
 import type { CatalogGroup, FaqGroup } from '@/components/epoch/ledger';
 import { epochValues, fillDeep, listJoin } from '@/components/epoch/types';
-import type { BoardRow, EpochContent, EpochData, HeroMedia, ScrollBlock } from '@/components/epoch/types';
+import type {
+    BoardRow,
+    EpochContent,
+    EpochData,
+    HeroMedia,
+    ScrollBlock,
+} from '@/components/epoch/types';
 import PageHead from '@/components/page-head';
 import type { Bot } from '@/game/types';
 import { useHomeMotion } from '@/hooks/use-home-motion';
@@ -48,7 +66,11 @@ export default function Welcome({
     home: EpochContent;
 }) {
     const { site } = usePage().props;
-    const showShop = site.shop_visible && packages.length > 0 && customAmount !== null && catalog.length > 0;
+    const showShop =
+        site.shop_visible &&
+        packages.length > 0 &&
+        customAmount !== null &&
+        catalog.length > 0;
     const motionReady = useHomeMotion();
 
     // The first screen renders alone; the sections below follow when the browser is idle, in a
@@ -95,7 +117,12 @@ export default function Welcome({
         currency: site.currency.code,
         taxes: site.currency.taxes_note.toLowerCase(),
         rivals: listJoin(bots.map((bot) => bot.name)),
-        packages: listJoin(packages.map((p) => `${p.title}, ${p.coins.toLocaleString('en-GB')} ${site.coin.name} for ${p.price_label}`)),
+        packages: listJoin(
+            packages.map(
+                (p) =>
+                    `${p.title}, ${p.coins.toLocaleString('en-GB')} ${site.coin.name} for ${p.price_label}`,
+            ),
+        ),
         custom_min: customAmount?.min_label ?? '',
         custom_max: customAmount?.max_label ?? '',
     };
@@ -103,10 +130,18 @@ export default function Welcome({
     // Plates in page order; the shop plate only where prices may be shown. Plate numbers and
     // tones follow the plates that are actually on the page, so they always run in order.
     const blocks = home.scroll.blocks.filter(
-        (b) => (b.id !== 'shop-items' || showShop) && (b.id !== 'gameplay' || hero.gameplay) && (b.id !== 'season' || season),
+        (b) =>
+            (b.id !== 'shop-items' || showShop) &&
+            (b.id !== 'gameplay' || hero.gameplay) &&
+            (b.id !== 'season' || season),
     );
-    const at = (id: string): { block: ScrollBlock; plate: number; stratum: number } => {
-        const i = Math.max(0, blocks.findIndex((b) => b.id === id));
+    const at = (
+        id: string,
+    ): { block: ScrollBlock; plate: number; stratum: number } => {
+        const i = Math.max(
+            0,
+            blocks.findIndex((b) => b.id === id),
+        );
 
         return { block: blocks[i], plate: i + 1, stratum: i + 1 };
     };
@@ -114,44 +149,109 @@ export default function Welcome({
 
     return (
         <>
-            <PageHead title={home.meta.title} description={home.meta.description + (showShop ? home.meta.shop : home.meta.free)} />
+            <PageHead
+                title={home.meta.title}
+                description={
+                    home.meta.description +
+                    (showShop ? home.meta.shop : home.meta.free)
+                }
+            />
 
-            <EpochHero hero={hero} text={home.hero} ages={epoch.ages} showPrices={showShop} />
+            <EpochHero
+                hero={hero}
+                text={home.hero}
+                ages={epoch.ages}
+                showPrices={showShop}
+            />
 
             {below && leaderboard && (
                 <>
-            <Journal text={home.how} ready={motionReady} {...common} {...at('how-to-play')} />
+                    <Journal
+                        text={home.how}
+                        ready={motionReady}
+                        {...common}
+                        {...at('how-to-play')}
+                    />
 
-            <Column text={home.ages} {...common} {...at('ages')} />
+                    <Column text={home.ages} {...common} {...at('ages')} />
 
-            {hero.gameplay && <ViewingWindow gameplay={hero.gameplay} text={home.gameplay} {...common} {...at('gameplay')} />}
+                    {hero.gameplay && (
+                        <ViewingWindow
+                            gameplay={hero.gameplay}
+                            text={home.gameplay}
+                            {...common}
+                            {...at('gameplay')}
+                        />
+                    )}
 
-            <ToolCabinet text={home.cabinet} {...common} {...at('cabinet')} />
+                    <ToolCabinet
+                        text={home.cabinet}
+                        {...common}
+                        {...at('cabinet')}
+                    />
 
-            {showShop && customAmount && (
-                <StoreTags catalog={catalog} packages={packages} customAmount={customAmount} text={home.shop} {...common} {...at('shop-items')} />
-            )}
+                    {showShop && customAmount && (
+                        <StoreTags
+                            catalog={catalog}
+                            packages={packages}
+                            customAmount={customAmount}
+                            text={home.shop}
+                            {...common}
+                            {...at('shop-items')}
+                        />
+                    )}
 
-            <RelicHall text={home.relics} {...common} {...at('relics')} />
+                    <RelicHall
+                        text={home.relics}
+                        {...common}
+                        {...at('relics')}
+                    />
 
-            <RivalStandards text={home.rivals} {...common} {...at('rivals')} />
+                    <RivalStandards
+                        text={home.rivals}
+                        {...common}
+                        {...at('rivals')}
+                    />
 
-            <ProgressRulers text={home.progress} {...common} {...at('progress')} />
+                    <ProgressRulers
+                        text={home.progress}
+                        {...common}
+                        {...at('progress')}
+                    />
 
-            {season && <SeasonGrid season={season} text={home.season} {...common} {...at('season')} />}
+                    {season && (
+                        <SeasonGrid
+                            season={season}
+                            text={home.season}
+                            {...common}
+                            {...at('season')}
+                        />
+                    )}
 
-            <DepthBoard rows={leaderboard} text={home.leaderboard} {...common} {...at('leaderboard')} />
+                    <DepthBoard
+                        rows={leaderboard}
+                        text={home.leaderboard}
+                        {...common}
+                        {...at('leaderboard')}
+                    />
 
-            <FaqIndex
-                groups={faq}
-                values={faqValues}
-                pricesShown={showShop && (customAmount?.enabled ?? false)}
-                text={home.faq}
-                {...common}
-                {...at('questions')}
-            />
+                    <FaqIndex
+                        groups={faq}
+                        values={faqValues}
+                        pricesShown={
+                            showShop && (customAmount?.enabled ?? false)
+                        }
+                        text={home.faq}
+                        {...common}
+                        {...at('questions')}
+                    />
 
-            <FinalHeart text={home.final} heart={epoch.relics.heart} {...common} {...at('final')} />
+                    <FinalHeart
+                        text={home.final}
+                        heart={epoch.relics.heart}
+                        {...common}
+                        {...at('final')}
+                    />
                 </>
             )}
         </>

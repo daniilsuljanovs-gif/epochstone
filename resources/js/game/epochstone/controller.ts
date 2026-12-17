@@ -11,7 +11,13 @@ import type { AbilityKey, Pending, StrikeResult, StrikeTarget } from './engine';
 import { Engine } from './engine';
 import { ECON } from './economy';
 import { sfx } from './sound';
-import type { BreakResult, GameState, Notice, Progress, SyncResponse } from './types';
+import type {
+    BreakResult,
+    GameState,
+    Notice,
+    Progress,
+    SyncResponse,
+} from './types';
 
 export interface EpochDebug {
     readonly engine: Engine;
@@ -82,18 +88,33 @@ export class EpochController {
     private botCarry = 0;
     private hiddenAt = 0;
     private toastId = 0;
-    private seen = { stage: 0, fault: -1, geode: -1, spark: -1, quake: false, vein: false, age: 0 };
+    private seen = {
+        stage: 0,
+        fault: -1,
+        geode: -1,
+        spark: -1,
+        quake: false,
+        vein: false,
+        age: 0,
+    };
 
-    constructor(state: GameState, opts: { requestedScale: number | null; bot: boolean }) {
+    constructor(
+        state: GameState,
+        opts: { requestedScale: number | null; bot: boolean },
+    ) {
         this.server = state;
         this.engine = new Engine(clone(state.snapshot));
         this.timescale = state.timescale || 1;
         this.requestedScale = opts.requestedScale;
         this.bot = opts.bot && state.debug === true;
-        this.offline = state.offline && state.offline.damage > 0 ? state.offline : null;
+        this.offline =
+            state.offline && state.offline.damage > 0 ? state.offline : null;
         this.resetSeen();
         // ask the server for the test time scale right away instead of after the first interval
-        if (this.requestedScale !== null && this.requestedScale !== this.timescale) {
+        if (
+            this.requestedScale !== null &&
+            this.requestedScale !== this.timescale
+        ) {
             this.sinceSync = Math.max(0, state.sync_interval - 1);
         }
     }
@@ -151,12 +172,21 @@ export class EpochController {
                 game -= step;
             }
             this.watchEvents();
-            if (this.bot && e.broken() && this.breakReady() && !this.breakView) {
+            if (
+                this.bot &&
+                e.broken() &&
+                this.breakReady() &&
+                !this.breakView
+            ) {
                 this.breakAge();
             }
         }
         this.sinceSync += dt;
-        if (this.sinceSync >= this.server.sync_interval && this.syncing === 0 && !this.paused) {
+        if (
+            this.sinceSync >= this.server.sync_interval &&
+            this.syncing === 0 &&
+            !this.paused
+        ) {
             void this.sync();
         }
         const t = performance.now();
@@ -176,7 +206,11 @@ export class EpochController {
             return;
         }
         // back after a long pause: the server counted the offline work, take its state
-        if (this.hiddenAt && Date.now() - this.hiddenAt > ECON.offline.min_seconds * 1000 && !this.paused) {
+        if (
+            this.hiddenAt &&
+            Date.now() - this.hiddenAt > ECON.offline.min_seconds * 1000 &&
+            !this.paused
+        ) {
             gameApi
                 .state(this.requestedScale)
                 .then((st) => {
@@ -217,10 +251,17 @@ export class EpochController {
         }
     }
 
-    private body(eraBreak: boolean, box: { p: Pending | null; e: Engine }): SyncBody {
+    private body(
+        eraBreak: boolean,
+        box: { p: Pending | null; e: Engine },
+    ): SyncBody {
         const p = box.e.takePending();
         box.p = p;
-        const body: SyncBody = { ...p, node_hits: box.e.s.node_hits, era_break: eraBreak };
+        const body: SyncBody = {
+            ...p,
+            node_hits: box.e.s.node_hits,
+            era_break: eraBreak,
+        };
         if (this.requestedScale !== null) {
             body.timescale = this.requestedScale;
         }
@@ -232,7 +273,10 @@ export class EpochController {
     sync(eraBreak = false, keepalive = false): Promise<SyncResponse | null> {
         this.syncing++;
         this.sinceSync = 0;
-        const box: { p: Pending | null; e: Engine } = { p: null, e: this.engine };
+        const box: { p: Pending | null; e: Engine } = {
+            p: null,
+            e: this.engine,
+        };
 
         return gameApi
             .sync(() => {
@@ -276,7 +320,10 @@ export class EpochController {
     }
 
     toast(text: string): void {
-        this.toasts = [...this.toasts.slice(-3), { id: ++this.toastId, text, at: performance.now() }];
+        this.toasts = [
+            ...this.toasts.slice(-3),
+            { id: ++this.toastId, text, at: performance.now() },
+        ];
     }
 
     // ------------------------------------------------------------------ actions
@@ -314,7 +361,10 @@ export class EpochController {
 
     /** Game seconds of this age left before the server allows the break. */
     breakWait(): number {
-        return Math.max(0, this.server.min_break_seconds - this.engine.s.age_time);
+        return Math.max(
+            0,
+            this.server.min_break_seconds - this.engine.s.age_time,
+        );
     }
 
     breakReady(): boolean {
@@ -332,7 +382,13 @@ export class EpochController {
         void this.sync(true).then((res) => {
             if (res && res.ok && res.break) {
                 sfx('break');
-                this.breakView = { phase: 'done', result: res.break, progress: res.progress, notices: res.notices ?? [], balance };
+                this.breakView = {
+                    phase: 'done',
+                    result: res.break,
+                    progress: res.progress,
+                    notices: res.notices ?? [],
+                    balance,
+                };
                 if (this.bot) {
                     window.setTimeout(() => this.closeBreak(), 400);
                 }
@@ -377,11 +433,16 @@ export class EpochController {
         } catch (e) {
             sfx('deny');
 
-            return e instanceof ApiError ? e.message : 'Something went wrong. Try again.';
+            return e instanceof ApiError
+                ? e.message
+                : 'Something went wrong. Try again.';
         }
     }
 
-    async equip(slot: 'skin' | 'perk' | 'title', key: string): Promise<string | null> {
+    async equip(
+        slot: 'skin' | 'perk' | 'title',
+        key: string,
+    ): Promise<string | null> {
         try {
             await this.flush();
             const st = await gameApi.equip(slot, key, this.requestedScale);
@@ -392,7 +453,9 @@ export class EpochController {
         } catch (e) {
             sfx('deny');
 
-            return e instanceof ApiError ? e.message : 'Something went wrong. Try again.';
+            return e instanceof ApiError
+                ? e.message
+                : 'Something went wrong. Try again.';
         }
     }
 
@@ -419,7 +482,15 @@ export class EpochController {
 
     private resetSeen(): void {
         const e = this.engine;
-        this.seen = { stage: stoneStage(e.progress()), fault: e.openFault(), geode: e.openGeode(), spark: e.openSpark(), quake: false, vein: false, age: e.s.age };
+        this.seen = {
+            stage: stoneStage(e.progress()),
+            fault: e.openFault(),
+            geode: e.openGeode(),
+            spark: e.openSpark(),
+            quake: false,
+            vein: false,
+            age: e.s.age,
+        };
     }
 
     private watchEvents(): void {
@@ -436,7 +507,13 @@ export class EpochController {
         const geode = e.openGeode();
         const spark = e.openSpark();
         const a = e.active();
-        if ((fault >= 0 && fault !== this.seen.fault) || (geode >= 0 && geode !== this.seen.geode) || (spark >= 0 && spark !== this.seen.spark) || (a.quake && !this.seen.quake) || (a.vein && !this.seen.vein)) {
+        if (
+            (fault >= 0 && fault !== this.seen.fault) ||
+            (geode >= 0 && geode !== this.seen.geode) ||
+            (spark >= 0 && spark !== this.seen.spark) ||
+            (a.quake && !this.seen.quake) ||
+            (a.vein && !this.seen.vein)
+        ) {
             if (!this.bot) {
                 sfx('event');
             }

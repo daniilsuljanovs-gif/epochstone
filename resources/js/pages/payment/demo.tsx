@@ -33,8 +33,8 @@ export default function DemoPayment({
                 description="Test payment page of the demo payment driver. No real card is charged."
             />
             <section className="mx-auto max-w-lg px-4 py-16">
-                <div className="rounded-md border-2 border-dashed border-brand-500/60 bg-card p-8 text-center">
-                    <p className="text-xs font-semibold tracking-widest text-brand-400 uppercase">
+                <div className="border-brand-500/60 rounded-md border-2 border-dashed bg-card p-8 text-center">
+                    <p className="text-brand-400 text-xs font-semibold tracking-widest uppercase">
                         Test mode · demo payment provider
                     </p>
                     <h1 className="mt-3 text-4xl uppercase">

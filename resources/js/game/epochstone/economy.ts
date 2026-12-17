@@ -125,21 +125,39 @@ export function ageInfo(n: number): AgeInfo {
 // ------------------------------------------------------------------ workers
 
 export function workerCost(i: number, owned: number, n: number): number {
-    return ECON.workers[i].cost * ageScale(n) * Math.pow(ECON.cost_growth, owned);
+    return (
+        ECON.workers[i].cost * ageScale(n) * Math.pow(ECON.cost_growth, owned)
+    );
 }
 
 /** Price of m workers of kind i at once (x1, x10, x100). */
-export function bulkCost(i: number, owned: number, m: number, n: number): number {
+export function bulkCost(
+    i: number,
+    owned: number,
+    m: number,
+    n: number,
+): number {
     if (m <= 0) {
         return 0;
     }
     const r = ECON.cost_growth;
 
-    return (ECON.workers[i].cost * ageScale(n) * Math.pow(r, owned) * (Math.pow(r, m) - 1)) / (r - 1);
+    return (
+        (ECON.workers[i].cost *
+            ageScale(n) *
+            Math.pow(r, owned) *
+            (Math.pow(r, m) - 1)) /
+        (r - 1)
+    );
 }
 
 /** How many workers of kind i the Rubble buys (the Max button). */
-export function maxAfford(i: number, owned: number, rubble: number, n: number): number {
+export function maxAfford(
+    i: number,
+    owned: number,
+    rubble: number,
+    n: number,
+): number {
     const r = ECON.cost_growth;
     const first = ECON.workers[i].cost * ageScale(n) * Math.pow(r, owned);
     if (rubble < first) {
@@ -181,11 +199,20 @@ export function nextMilestone(k: number): number | null {
 
 /** Echo multiplier: 1 + 0.02 * Echoes * (1 + 0.25 * Long Memory level). */
 export function echoMult(echoes: number, longMemory = 0): number {
-    return 1 + ECON.echo.per_echo * echoes * (1 + ECON.echo.long_memory_bonus * longMemory);
+    return (
+        1 +
+        ECON.echo.per_echo *
+            echoes *
+            (1 + ECON.echo.long_memory_bonus * longMemory)
+    );
 }
 
 /** M without the shop items that touch only clicks or only workers. */
-export function commonMult(echoes: number, mods: Mods, active: Active = {}): number {
+export function commonMult(
+    echoes: number,
+    mods: Mods,
+    active: Active = {},
+): number {
     let m = echoMult(echoes, mods.long_memory);
     if (active.sharpStart && mods.perk === 'sharp_start') {
         m *= ECON.shop.sharp_start.mult;
@@ -234,19 +261,46 @@ export function clickFactor(mods: Mods, active: Active = {}): number {
 }
 
 /** DPS = sum of dps_i * M. */
-export function dps(workers: number[], n: number, echoes: number, mods: Mods, active: Active = {}): number {
-    return baseDps(workers, n) * commonMult(echoes, mods, active) * dpsFactor(mods, active);
+export function dps(
+    workers: number[],
+    n: number,
+    echoes: number,
+    mods: Mods,
+    active: Active = {},
+): number {
+    return (
+        baseDps(workers, n) *
+        commonMult(echoes, mods, active) *
+        dpsFactor(mods, active)
+    );
 }
 
 /** click = (1 + t) * S(n) * 2^floor(t/25) * M + 0.01 * DPS. */
-export function clickDamage(tool: number, n: number, echoes: number, mods: Mods, active: Active = {}, currentDps = 0): number {
-    const base = (1 + tool) * ageScale(n) * Math.pow(2, Math.floor(tool / ECON.tool.double_every));
+export function clickDamage(
+    tool: number,
+    n: number,
+    echoes: number,
+    mods: Mods,
+    active: Active = {},
+    currentDps = 0,
+): number {
+    const base =
+        (1 + tool) *
+        ageScale(n) *
+        Math.pow(2, Math.floor(tool / ECON.tool.double_every));
 
-    return base * commonMult(echoes, mods, active) * clickFactor(mods, active) + ECON.tool.dps_share * currentDps;
+    return (
+        base * commonMult(echoes, mods, active) * clickFactor(mods, active) +
+        ECON.tool.dps_share * currentDps
+    );
 }
 
 export function toolCost(tool: number, n: number): number {
-    return ECON.tool.base_cost * ageScale(n) * Math.pow(ECON.tool.cost_growth, tool);
+    return (
+        ECON.tool.base_cost *
+        ageScale(n) *
+        Math.pow(ECON.tool.cost_growth, tool)
+    );
 }
 
 /** Price of m tool levels at once. */
@@ -275,7 +329,11 @@ export function rubbleMult(mods: Mods): number {
 // ------------------------------------------------------------------ age break
 
 /** Echoes for breaking age n: floor(2n * sqrt(max(1, earned / Crust)) * (1 + 0.10 * Echo Chamber)), +50% on Heart Seam. */
-export function echoGain(n: number, rubbleEarnedThisAge: number, mods: Mods): number {
+export function echoGain(
+    n: number,
+    rubbleEarnedThisAge: number,
+    mods: Mods,
+): number {
     const ratio = Math.max(1, rubbleEarnedThisAge / crust(n));
     let gain = ECON.echo.gain_factor * n * Math.sqrt(ratio);
     if (mods.perk === 'echo_chamber') {
@@ -310,18 +368,34 @@ export function headStartWorkers(level: number): WorkerCounts {
 export function offlineCapSeconds(mods: Mods): number {
     const o = ECON.offline;
 
-    return Math.min(o.max_cap_hours, o.base_cap_hours + o.night_shift_hours * mods.night_shift) * 3600;
+    return (
+        Math.min(
+            o.max_cap_hours,
+            o.base_cap_hours + o.night_shift_hours * mods.night_shift,
+        ) * 3600
+    );
 }
 
 export function offlineEfficiency(mods: Mods): number {
     const o = ECON.offline;
 
-    return o.efficiency * (1 + (mods.perk === 'patient_stone' ? o.patient_stone_bonus : 0));
+    return (
+        o.efficiency *
+        (1 + (mods.perk === 'patient_stone' ? o.patient_stone_bonus : 0))
+    );
 }
 
 /** offline damage = DPS at last sync * min(seconds, cap) * 0.5 * (1 + 0.5 * Patient Stone). */
-export function offlineDamage(dpsAtSync: number, seconds: number, mods: Mods): number {
-    return dpsAtSync * Math.min(Math.max(0, seconds), offlineCapSeconds(mods)) * offlineEfficiency(mods);
+export function offlineDamage(
+    dpsAtSync: number,
+    seconds: number,
+    mods: Mods,
+): number {
+    return (
+        dpsAtSync *
+        Math.min(Math.max(0, seconds), offlineCapSeconds(mods)) *
+        offlineEfficiency(mods)
+    );
 }
 
 // ------------------------------------------------------------------ guild rank
@@ -333,7 +407,14 @@ export function guildRank(lifetimeDamage: number): number {
         return g.min;
     }
 
-    return Math.max(g.min, Math.min(g.max, Math.floor(Math.log10(lifetimeDamage) * g.log_mult + 1e-9) - g.offset));
+    return Math.max(
+        g.min,
+        Math.min(
+            g.max,
+            Math.floor(Math.log10(lifetimeDamage) * g.log_mult + 1e-9) -
+                g.offset,
+        ),
+    );
 }
 
 /** Lifetime damage needed for a rank (inverse of guildRank). */
@@ -368,7 +449,13 @@ export function ageSeed(seed: number, n: number): number {
  * Start times (age seconds) of a repeating event up to `until`. Fault Line: every 25-45 s
  * (Keen Eye: 10% more often per level); Geode Pocket: every 3-5 min; Echo Spark: every 10 min.
  */
-export function eventTimes(kind: 'fault_line' | 'geode' | 'echo_spark', seed: number, n: number, until: number, keenEye = 0): number[] {
+export function eventTimes(
+    kind: 'fault_line' | 'geode' | 'echo_spark',
+    seed: number,
+    n: number,
+    until: number,
+    keenEye = 0,
+): number[] {
     const out: number[] = [];
     const e = ECON.events[kind];
     if (n < e.from_age) {
@@ -400,29 +487,47 @@ export function eventTimes(kind: 'fault_line' | 'geode' | 'echo_spark', seed: nu
 }
 
 /** Start time (age seconds) of the once-per-age event, or null before its age. */
-export function onceTime(kind: 'hardened_vein' | 'quake_night', seed: number, n: number): number | null {
+export function onceTime(
+    kind: 'hardened_vein' | 'quake_night',
+    seed: number,
+    n: number,
+): number | null {
     const e = ECON.events[kind];
     if (n < e.from_age) {
         return null;
     }
     const [lo, hi] = e.window;
 
-    return lo + (hi - lo) * hash01(ageSeed(seed, n), kind === 'hardened_vein' ? 404 : 505);
+    return (
+        lo +
+        (hi - lo) *
+            hash01(ageSeed(seed, n), kind === 'hardened_vein' ? 404 : 505)
+    );
 }
 
 export function faultLineDuration(keenEye: number): number {
-    return ECON.events.fault_line.duration + ECON.shop.keen_eye.extra_seconds * keenEye;
+    return (
+        ECON.events.fault_line.duration +
+        ECON.shop.keen_eye.extra_seconds * keenEye
+    );
 }
 
 /** Events active at age time t (quake, vein, sharp start). */
-export function timedEffects(seed: number, n: number, t: number, mods: Mods): Pick<Active, 'quake' | 'vein' | 'sharpStart'> {
+export function timedEffects(
+    seed: number,
+    n: number,
+    t: number,
+    mods: Mods,
+): Pick<Active, 'quake' | 'vein' | 'sharpStart'> {
     const q = onceTime('quake_night', seed, n);
     const v = onceTime('hardened_vein', seed, n);
 
     return {
         quake: q !== null && t >= q && t < q + ECON.events.quake_night.duration,
-        vein: v !== null && t >= v && t < v + ECON.events.hardened_vein.duration,
-        sharpStart: mods.perk === 'sharp_start' && t < ECON.shop.sharp_start.seconds,
+        vein:
+            v !== null && t >= v && t < v + ECON.events.hardened_vein.duration,
+        sharpStart:
+            mods.perk === 'sharp_start' && t < ECON.shop.sharp_start.seconds,
     };
 }
 
@@ -435,7 +540,12 @@ export function rivalDepth(key: string, hours: number, week: number): number {
         return 1;
     }
     if (r.formula === 'sprinter') {
-        return 1 + (r.early_ages ?? 8) * (1 - Math.exp(-hours / (r.early_hours ?? 6))) + ((r.late_per_day ?? 0.6) * hours) / 24;
+        return (
+            1 +
+            (r.early_ages ?? 8) *
+                (1 - Math.exp(-hours / (r.early_hours ?? 6))) +
+            ((r.late_per_day ?? 0.6) * hours) / 24
+        );
     }
     if (r.formula === 'steady') {
         return 1 + hours / (r.hours_per_age ?? 3.5);

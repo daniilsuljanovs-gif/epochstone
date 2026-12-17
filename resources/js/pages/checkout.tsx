@@ -61,7 +61,7 @@ export default function Checkout({
             <section className="mx-auto max-w-4xl px-4 py-10">
                 <h1 className="text-5xl uppercase sm:text-6xl">Checkout</h1>
                 {testMode && (
-                    <p className="mt-3 rounded-md border border-brand-500/40 bg-brand-500/10 px-3 py-2 text-sm text-brand-300">
+                    <p className="border-brand-500/40 bg-brand-500/10 text-brand-300 mt-3 rounded-md border px-3 py-2 text-sm">
                         Test mode: payments go to a demo page, no card is
                         charged.
                     </p>

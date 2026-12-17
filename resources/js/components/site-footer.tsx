@@ -25,8 +25,10 @@ export default function SiteFooter() {
                     <span>{site.name}</span>
                 </p>
                 <p className="colophon-note">
-                    {site.tagline}. {site.coin.name} are a virtual in-game currency with no monetary value: they cannot be
-                    withdrawn, exchanged or transferred. One-time payments, no subscriptions. {site.min_age}+ only.
+                    {site.tagline}. {site.coin.name} are a virtual in-game
+                    currency with no monetary value: they cannot be withdrawn,
+                    exchanged or transferred. One-time payments, no
+                    subscriptions. {site.min_age}+ only.
                 </p>
 
                 <span className="colophon-rule" aria-hidden="true" />
@@ -54,7 +56,11 @@ export default function SiteFooter() {
                                 </li>
                             ))}
                             <li>
-                                <button type="button" onClick={openCookieSettings} data-test="cookie-settings">
+                                <button
+                                    type="button"
+                                    onClick={openCookieSettings}
+                                    data-test="cookie-settings"
+                                >
                                     Cookie settings
                                 </button>
                             </li>
@@ -75,7 +81,10 @@ export default function SiteFooter() {
                                 </li>
                             )}
                             <li>
-                                <a href={`mailto:${site.support.email}`} className="break-all">
+                                <a
+                                    href={`mailto:${site.support.email}`}
+                                    className="break-all"
+                                >
                                     {site.support.email}
                                 </a>
                             </li>
@@ -87,18 +96,23 @@ export default function SiteFooter() {
                 <span className="colophon-rule" aria-hidden="true" />
 
                 <address className="colophon-company mono">
-                    <strong>{site.company.name}</strong> · Company number: {site.company.number}
+                    <strong>{site.company.name}</strong> · Company number:{' '}
+                    {site.company.number}
                     {site.company.vat && <> · VAT: {site.company.vat}</>}
                     <br />
                     {site.company.address}, {site.company.country}
                 </address>
                 <CardLogos className="colophon-cards" />
                 <p className="colophon-legal">
-                    © {year} {site.company.name}. All rights reserved. Prices in {site.currency.code},{' '}
-                    {site.currency.taxes_note.toLowerCase()}. Card payments are processed securely by our payment provider;
-                    card data never reaches this site.
+                    © {year} {site.company.name}. All rights reserved. Prices in{' '}
+                    {site.currency.code},{' '}
+                    {site.currency.taxes_note.toLowerCase()}. Card payments are
+                    processed securely by our payment provider; card data never
+                    reaches this site.
                 </p>
-                {site.colophon && <p className="colophon-line">{site.colophon}</p>}
+                {site.colophon && (
+                    <p className="colophon-line">{site.colophon}</p>
+                )}
             </div>
         </footer>
     );

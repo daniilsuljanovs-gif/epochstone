@@ -1,0 +1,409 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method App\\Console\\Commands\\GamePlaceholderArt\:\:rgb\(\) should return array\{int, int, int\} but returns array\{float\|int, float\|int, float\|int\}\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Console/Commands/GamePlaceholderArt.php
+
+		-
+			message: '#^Parameter \#2 \$red of function imagecolorallocatealpha expects int\<0, 255\>, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/GamePlaceholderArt.php
+
+		-
+			message: '#^Parameter \#3 \$green of function imagecolorallocatealpha expects int\<0, 255\>, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/GamePlaceholderArt.php
+
+		-
+			message: '#^Parameter \#4 \$blue of function imagecolorallocatealpha expects int\<0, 255\>, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/GamePlaceholderArt.php
+
+		-
+			message: '#^Parameter \#4 \$color of function imagesetpixel expects int, int\<0, max\>\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/GamePlaceholderArt.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Console/Commands/SitePlaceholderArt.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\SitePlaceholderArt\:\:configPaths\(\) should return Illuminate\\Support\\Collection\<int, string\> but returns Illuminate\\Support\\Collection\<int, non\-empty\-string\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Console/Commands/SitePlaceholderArt.php
+
+		-
+			message: '#^Only iterables can be unpacked, list\<string\>\|false given\.$#'
+			identifier: arrayUnpacking.nonIterable
+			count: 1
+			path: app/Console/Commands/SitePlaceholderArt.php
+
+		-
+			message: '#^Parameter \#1 \$width of function imagecreatetruecolor expects int\<1, max\>, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/SitePlaceholderArt.php
+
+		-
+			message: '#^Parameter \#2 \$height of function imagecreatetruecolor expects int\<1, max\>, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/SitePlaceholderArt.php
+
+		-
+			message: '#^Parameter \#2 \$red of function imagecolorallocate expects int\<0, 255\>, int given\.$#'
+			identifier: argument.type
+			count: 3
+			path: app/Console/Commands/SitePlaceholderArt.php
+
+		-
+			message: '#^Parameter \#2 \$red of function imagecolorallocatealpha expects int\<0, 255\>, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/SitePlaceholderArt.php
+
+		-
+			message: '#^Parameter \#3 \$green of function imagecolorallocate expects int\<0, 255\>, int given\.$#'
+			identifier: argument.type
+			count: 3
+			path: app/Console/Commands/SitePlaceholderArt.php
+
+		-
+			message: '#^Parameter \#3 \$green of function imagecolorallocatealpha expects int\<0, 255\>, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/SitePlaceholderArt.php
+
+		-
+			message: '#^Parameter \#3 \$num_points_or_color of function imagefilledpolygon expects int, int\<0, max\>\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/SitePlaceholderArt.php
+
+		-
+			message: '#^Parameter \#4 \$blue of function imagecolorallocate expects int\<0, 255\>, int given\.$#'
+			identifier: argument.type
+			count: 3
+			path: app/Console/Commands/SitePlaceholderArt.php
+
+		-
+			message: '#^Parameter \#4 \$blue of function imagecolorallocatealpha expects int\<0, 255\>, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/SitePlaceholderArt.php
+
+		-
+			message: '#^Parameter \#4 \$color of function imagefill expects int, int\<0, max\>\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/SitePlaceholderArt.php
+
+		-
+			message: '#^Parameter \#6 \$color of function imagefilledellipse expects int, int\<0, max\>\|false given\.$#'
+			identifier: argument.type
+			count: 3
+			path: app/Console/Commands/SitePlaceholderArt.php
+
+		-
+			message: '#^Parameter \#6 \$color of function imageline expects int, int\<0, max\>\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/SitePlaceholderArt.php
+
+		-
+			message: '#^Unable to resolve the template type TKey in call to function collect$#'
+			identifier: argument.templateType
+			count: 5
+			path: app/Console/Commands/SitePlaceholderArt.php
+
+		-
+			message: '#^Unable to resolve the template type TValue in call to function collect$#'
+			identifier: argument.templateType
+			count: 5
+			path: app/Console/Commands/SitePlaceholderArt.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Account\\AccountController\:\:transactionRow\(\) has parameter \$t with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Account/AccountController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),array\|ArrayAccess\>\:\:map\(\) expects callable\(non\-empty\-array\|ArrayAccess, int\|string\)\: mixed, Closure\(array\)\: mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/PageController.php
+
+		-
+			message: '#^Parameter \#1 \$view of function view expects view\-string\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/PageController.php
+
+		-
+			message: '#^Unable to resolve the template type TKey in call to function collect$#'
+			identifier: argument.templateType
+			count: 7
+			path: app/Http/Controllers/PageController.php
+
+		-
+			message: '#^Unable to resolve the template type TValue in call to function collect$#'
+			identifier: argument.templateType
+			count: 7
+			path: app/Http/Controllers/PageController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>email" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/PageController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/PageController.php
+
+		-
+			message: '#^Unable to resolve the template type TKey in call to function collect$#'
+			identifier: argument.templateType
+			count: 1
+			path: app/Services/Game/Economy.php
+
+		-
+			message: '#^Unable to resolve the template type TValue in call to function collect$#'
+			identifier: argument.templateType
+			count: 1
+			path: app/Services/Game/Economy.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Game\\GameState\:\:\$first_name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Game/EpochService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Game\\GameState\:\:\$frame\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Game/EpochService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Game\\GameState\:\:\$last_name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Game/EpochService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Game\\GameState\:\:\$title_key\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Game/EpochService.php
+
+		-
+			message: '#^Method App\\Services\\Game\\EpochService\:\:applySync\(\) should return array\{ok\: bool, reason\?\: string, break\?\: array\<string, mixed\>\|null, progress\?\: array\<string, mixed\>\|null, notices\?\: list\<array\{kind\: string, text\: string\}\>\} but returns array\{ok\: true, break\: array\<string, mixed\>\|null, progress\: array\<string, mixed\>, notices\: array\<mixed\>\}\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Game/EpochService.php
+
+		-
+			message: '#^Method App\\Services\\Game\\EpochService\:\:leaderboard\(\) should return list\<array\<string, mixed\>\> but returns array\<int, non\-empty\-array\<string, mixed\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Game/EpochService.php
+
+		-
+			message: '#^Method App\\Services\\Game\\EpochService\:\:rivalFaces\(\) should return list\<array\{key\: string, name\: string, color\: string, image\: string\|null, age\: int, crack\: float, label\: string\}\> but returns array\<int, array\{key\: mixed, name\: mixed, color\: mixed, image\: string\|null, age\: int, crack\: float, label\: string\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Game/EpochService.php
+
+		-
+			message: '#^Offset ''break'' might not exist on array\{ok\: true, reason\?\: string, break\?\: array\<string, mixed\>\|null, progress\?\: array\<string, mixed\>\|null, notices\?\: list\<array\{kind\: string, text\: string\}\>\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: app/Services/Game/EpochService.php
+
+		-
+			message: '#^Offset ''notices'' might not exist on array\{ok\: true, reason\?\: string, break\?\: array\<string, mixed\>\|null, progress\?\: array\<string, mixed\>\|null, notices\?\: list\<array\{kind\: string, text\: string\}\>\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: app/Services/Game/EpochService.php
+
+		-
+			message: '#^Offset ''progress'' might not exist on array\{ok\: true, reason\?\: string, break\?\: array\<string, mixed\>\|null, progress\?\: array\<string, mixed\>\|null, notices\?\: list\<array\{kind\: string, text\: string\}\>\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: app/Services/Game/EpochService.php
+
+		-
+			message: '#^Offset ''reason'' might not exist on array\{ok\: false, reason\?\: string, break\?\: array\<string, mixed\>\|null, progress\?\: array\<string, mixed\>\|null, notices\?\: list\<array\{kind\: string, text\: string\}\>\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: app/Services/Game/EpochService.php
+
+		-
+			message: '#^Parameter \#1 \$workers of static method App\\Services\\Game\\Economy\:\:dps\(\) expects list\<int\>, array\<int\> given\.$#'
+			identifier: argument.type
+			count: 3
+			path: app/Services/Game/EpochService.php
+
+		-
+			message: '#^Method App\\Services\\Game\\GameProgress\:\:grantedKeysOf\(\) should return array\<string, true\> but returns array\<mixed, bool\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Game/GameProgress.php
+
+		-
+			message: '#^Method App\\Services\\Game\\GameProgress\:\:rewardRows\(\) should return list\<array\<string, mixed\>\> but returns array\<mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Game/GameProgress.php
+
+		-
+			message: '#^Method App\\Services\\Game\\GameProgress\:\:seasonProgress\(\) should return array\{points\: int, step\: int, claimed_steps\: list\<int\>\} but returns array\{points\: int, step\: int, claimed_steps\: array\<int, int\>\}\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Game/GameProgress.php
+
+		-
+			message: '#^Property App\\Services\\Game\\GameProgress\:\:\$granted \(array\<string, true\>\|null\) does not accept array\<mixed, bool\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Services/Game/GameProgress.php
+
+		-
+			message: '#^Unable to resolve the template type TKey in call to function collect$#'
+			identifier: argument.templateType
+			count: 3
+			path: app/Services/Game/GameProgress.php
+
+		-
+			message: '#^Unable to resolve the template type TValue in call to function collect$#'
+			identifier: argument.templateType
+			count: 3
+			path: app/Services/Game/GameProgress.php
+
+		-
+			message: '#^Method App\\Services\\Game\\GameService\:\:abilities\(\) should return list\<string\> but returns array\<int, string\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Game/GameService.php
+
+		-
+			message: '#^Unable to resolve the template type TKey in call to function collect$#'
+			identifier: argument.templateType
+			count: 2
+			path: app/Services/Game/GameService.php
+
+		-
+			message: '#^Unable to resolve the template type TValue in call to function collect$#'
+			identifier: argument.templateType
+			count: 2
+			path: app/Services/Game/GameService.php
+
+		-
+			message: '#^Parameter \#1 \$rank of method App\\Services\\Game\\WorldContent\:\:rankRewardLabel\(\) expects string, int\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/Game/WorldContent.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between App\\Models\\User and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: app/Services/Game/WorldContent.php
+
+		-
+			message: '#^Unable to resolve the template type TKey in call to function collect$#'
+			identifier: argument.templateType
+			count: 3
+			path: app/Services/Game/WorldContent.php
+
+		-
+			message: '#^Unable to resolve the template type TValue in call to function collect$#'
+			identifier: argument.templateType
+			count: 3
+			path: app/Services/Game/WorldContent.php
+
+		-
+			message: '#^Method App\\Support\\EpochHome\:\:catalog\(\) should return list\<array\{type\: string, items\: list\<array\{key\: string, title\: string, description\: string, price\: int, levels\: int, image\: string\|null\}\>\}\> but returns array\<int, array\{type\: string, items\: array\<int, array\<string, int\|string\|null\>\>\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Support/EpochHome.php
+
+		-
+			message: '#^Method App\\Support\\EpochHome\:\:marks\(\) should return list\<array\<string, mixed\>\> but returns array\<int, array\{key\: mixed, title\: mixed, description\: mixed, color\: mixed, accent\: mixed, source\: mixed, unlock\: mixed, image\: string\|null, \.\.\.\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Support/EpochHome.php
+
+		-
+			message: '#^Method App\\Support\\EpochHome\:\:ranks\(\) should return list\<array\{rank\: int, label\: string, mark\: string\|null\}\> but returns array\<int, array\{rank\: int, label\: string, mark\: string\|null\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Support/EpochHome.php
+
+		-
+			message: '#^Method App\\Support\\EpochHome\:\:rivals\(\) should return list\<array\<string, mixed\>\> but returns array\<int, array\{key\: mixed, name\: mixed, color\: mixed, style\: mixed, image\: string\|null, thumb\: string\|null, series\: array\{float, float, float, float, float, float, float, float, \.\.\.\}, now\: float, \.\.\.\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Support/EpochHome.php
+
+		-
+			message: '#^Parameter \#1 \$ages of static method App\\Support\\EpochHome\:\:layered\(\) expects list\<array\<string, mixed\>\>, array\<array\<string, mixed\>\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/EpochHome.php
+
+		-
+			message: '#^Parameter \#1 \$ages of static method App\\Support\\EpochHome\:\:relics\(\) expects list\<array\<string, mixed\>\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/EpochHome.php
+
+		-
+			message: '#^Unable to resolve the template type TKey in call to function collect$#'
+			identifier: argument.templateType
+			count: 10
+			path: app/Support/EpochHome.php
+
+		-
+			message: '#^Unable to resolve the template type TValue in call to function collect$#'
+			identifier: argument.templateType
+			count: 10
+			path: app/Support/EpochHome.php
+
+		-
+			message: '#^Method App\\Support\\Site\:\:forbiddenCountries\(\) should return list\<string\> but returns array\<string\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Support/Site.php
+
+		-
+			message: '#^Method App\\Support\\Site\:\:shared\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Support/Site.php
+
+		-
+			message: '#^Unable to resolve the template type TKey in call to function collect$#'
+			identifier: argument.templateType
+			count: 3
+			path: app/Support/Site.php
+
+		-
+			message: '#^Unable to resolve the template type TValue in call to function collect$#'
+			identifier: argument.templateType
+			count: 3
+			path: app/Support/Site.php

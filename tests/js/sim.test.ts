@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { ECON } from '../../resources/js/game/epochstone/economy';
-import { GREEDY, PY_RULES, simulateAges } from '../../resources/js/game/epochstone/sim';
+import {
+    GREEDY,
+    PY_RULES,
+    simulateAges,
+} from '../../resources/js/game/epochstone/sim';
 
 // BRIEF 3.8 corridors, full rules (events, Heart Seam on 10 and 20).
 describe('balance corridors (25 ages)', () => {
@@ -20,7 +24,9 @@ describe('balance corridors (25 ages)', () => {
         expect(min[0]).toBeGreaterThanOrEqual(c.age_1[0]);
         expect(min[0]).toBeLessThanOrEqual(c.age_1[1]);
         for (let n = 2; n <= 15; n++) {
-            expect(min[n - 1], `age ${n}`).toBeGreaterThanOrEqual(c.ages_2_15[0]);
+            expect(min[n - 1], `age ${n}`).toBeGreaterThanOrEqual(
+                c.ages_2_15[0],
+            );
             expect(min[n - 1], `age ${n}`).toBeLessThanOrEqual(c.ages_2_15[1]);
         }
         expect(min[19]).toBeGreaterThanOrEqual(c.age_20[0]);

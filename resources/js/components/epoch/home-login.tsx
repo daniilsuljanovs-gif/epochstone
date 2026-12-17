@@ -28,9 +28,7 @@ export default function HomeLogin({ title }: { title: string }) {
         >
             {({ processing, errors }) => (
                 <>
-                    <h3 className="fn-login-title">
-                        {title}
-                    </h3>
+                    <h3 className="fn-login-title">{title}</h3>
                     <div className="mt-5 grid gap-4">
                         <div className="grid gap-2">
                             <Label htmlFor="home-email">Email address</Label>

@@ -25,7 +25,10 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
     }, []);
 
     return (
-        <div className="flex min-h-svh flex-col bg-background text-foreground" data-page={component}>
+        <div
+            className="flex min-h-svh flex-col bg-background text-foreground"
+            data-page={component}
+        >
             <SiteHeader />
             <FlashMessage />
             <main className="flex-1">{children}</main>

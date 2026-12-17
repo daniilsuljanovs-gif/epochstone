@@ -9,7 +9,10 @@ export type SoundName = 'crack' | 'break' | 'buy' | 'event' | 'deny';
 
 const KEY = 'epochstone.sound';
 
-let enabled = typeof localStorage === 'undefined' ? true : localStorage.getItem(KEY) !== 'off';
+let enabled =
+    typeof localStorage === 'undefined'
+        ? true
+        : localStorage.getItem(KEY) !== 'off';
 let lastStrike = 0;
 
 export function soundOn(): boolean {
@@ -26,7 +29,10 @@ export function setSound(on: boolean): void {
 }
 
 /** One strike; at most one sound every 55 ms so held strikes and the test bot stay quiet enough. */
-export function strikeSound(material: AgeInfo['material'], strong = false): void {
+export function strikeSound(
+    material: AgeInfo['material'],
+    strong = false,
+): void {
     const now = performance.now();
     if (!enabled || now - lastStrike < 55) {
         return;
@@ -48,7 +54,23 @@ export function sfx(name: SoundName): void {
     }
     switch (name) {
         case 'crack':
-            zzfx(1, 0.1, 90, 0.005, 0.05, 0.35, 4, 1, -3, 0, 0, 0, 0, 0.05, 0.6);
+            zzfx(
+                1,
+                0.1,
+                90,
+                0.005,
+                0.05,
+                0.35,
+                4,
+                1,
+                -3,
+                0,
+                0,
+                0,
+                0,
+                0.05,
+                0.6,
+            );
             break;
         case 'break':
             zzfx(1, 0.05, 70, 0.02, 0.25, 0.9, 4, 1, -1, 0, 0, 0, 0, 0.1, 0.7);

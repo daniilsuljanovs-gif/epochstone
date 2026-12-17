@@ -13,7 +13,7 @@ const versionMedia = {
     name: 'version-media-urls',
     enforce: 'pre' as const,
     transform(code: string, id: string) {
-        if (!/resources[\/]js[\/].*\.tsx?$/.test(id)) {
+        if (!/resources[/\\]js[/\\].*\.tsx?$/.test(id)) {
             return null;
         }
         const out = code.replace(
@@ -40,7 +40,12 @@ export default defineConfig({
                 // draws its numbers in), preloaded for the hero name. Text: Inter. JetBrains Mono
                 // only for figures in the account pages. From @fontsource, in resources/fonts.
                 local('Cinzel', {
-                    variants: [{ src: 'resources/fonts/cinzel-700-normal.woff2', weight: 700 }],
+                    variants: [
+                        {
+                            src: 'resources/fonts/cinzel-700-normal.woff2',
+                            weight: 700,
+                        },
+                    ],
                     preload: [{ weight: 700, style: 'normal' }],
                     optimizedFallbacks: false,
                 }),

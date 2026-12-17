@@ -172,11 +172,15 @@ export default function SiteHeader() {
             className={cn(
                 'site-header top-0 z-40 border-b transition-[background-color,border-color] duration-300',
                 isHome ? 'fixed inset-x-0' : 'sticky',
-                solid || open ? 'border-edge/70 bg-canvas/88 backdrop-blur-md' : 'border-transparent bg-transparent',
+                solid || open
+                    ? 'border-edge/70 bg-canvas/88 backdrop-blur-md'
+                    : 'border-transparent bg-transparent',
             )}
             data-solid={solid ? '' : undefined}
         >
-            <div className={`site-header-row flex h-16 items-center gap-8 ${isHome ? 'shell' : 'mx-auto max-w-6xl px-4 sm:px-6'}`}>
+            <div
+                className={`site-header-row flex h-16 items-center gap-8 ${isHome ? 'shell' : 'mx-auto max-w-6xl px-4 sm:px-6'}`}
+            >
                 <Link
                     href="/"
                     aria-label={`${site.name} home`}

@@ -3,9 +3,10 @@ import { expect, test } from '@playwright/test';
 
 // Reviewer credentials come from site.config.php, like the seeder uses them.
 const config = readFileSync('site.config.php', 'utf8');
-const reviewerEmail = /'reviewer'\s*=>\s*\[\s*'email'\s*=>\s*(?:env\('REVIEWER_EMAIL',\s*)?'([^']+)'/.exec(
-    config,
-)![1];
+const reviewerEmail =
+    /'reviewer'\s*=>\s*\[\s*'email'\s*=>\s*(?:env\('REVIEWER_EMAIL',\s*)?'([^']+)'/.exec(
+        config,
+    )![1];
 const reviewerPassword = process.env.REVIEWER_PASSWORD!;
 
 /**
@@ -86,7 +87,9 @@ test('registration, demo payment and invoice in the account', async ({
     await expect(page.locator('#shop-items')).toBeVisible();
     await expect(page.locator('#prices')).toBeVisible();
     await expect(
-        page.getByTestId('hero').getByRole('link', { name: 'Back to the stone' }),
+        page
+            .getByTestId('hero')
+            .getByRole('link', { name: 'Back to the stone' }),
     ).toHaveAttribute('href', '/play');
 
     // Checkout

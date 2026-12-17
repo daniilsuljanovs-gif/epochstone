@@ -1,12 +1,25 @@
 import { Link, usePage } from '@inertiajs/react';
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {
+    useCallback,
+    useEffect,
+    useLayoutEffect,
+    useRef,
+    useState,
+} from 'react';
 import type { CSSProperties } from 'react';
 import { spaced } from '@/components/epoch/types';
-import type { EpochAge, EpochContent, HeroMedia } from '@/components/epoch/types';
+import type {
+    EpochAge,
+    EpochContent,
+    HeroMedia,
+} from '@/components/epoch/types';
 import { Button } from '@/components/ui/button';
 
 function reducedMotion(): boolean {
-    return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return (
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
 }
 
 /** The crack stages and the hills load only after the page (they are not part of the LCP). */
@@ -17,7 +30,9 @@ function useAfterLoad(): boolean {
         let idle = 0;
         const start = () => {
             idle = window.requestIdleCallback
-                ? window.requestIdleCallback(() => setReady(true), { timeout: 1200 })
+                ? window.requestIdleCallback(() => setReady(true), {
+                      timeout: 1200,
+                  })
                 : window.setTimeout(() => setReady(true), 200);
         };
         if (document.readyState === 'complete') {
@@ -71,7 +86,11 @@ export default function EpochHero({
     const skySlot = useRef<HTMLSpanElement>(null);
     const wordSlot = useRef<HTMLSpanElement>(null);
     const stoneSlot = useRef<HTMLSpanElement>(null);
-    const [boot] = useState(() => typeof document !== 'undefined' && document.getElementById('hero-boot') !== null);
+    const [boot] = useState(
+        () =>
+            typeof document !== 'undefined' &&
+            document.getElementById('hero-boot') !== null,
+    );
     const [live] = useState(() => !reducedMotion());
     const loaded = useAfterLoad();
     const stages = hero.stages ?? {};
@@ -100,7 +119,13 @@ export default function EpochHero({
     const age = ages[ageIndex % Math.max(1, ages.length)];
     const need = strikesFor(ageIndex + 1);
     const left = Math.max(0, 1 - hits / need);
-    const stage = broken ? 3 : hits >= (need * 2) / 3 ? 2 : hits >= need / 3 ? 1 : 0;
+    const stage = broken
+        ? 3
+        : hits >= (need * 2) / 3
+          ? 2
+          : hits >= need / 3
+            ? 1
+            : 0;
 
     useLayoutEffect(() => {
         const bootEl = document.getElementById('hero-boot');
@@ -120,7 +145,11 @@ export default function EpochHero({
     // Pointer parallax of the hills and the stone (desktop pointers, with motion only).
     useEffect(() => {
         const stageEl = stageRef.current;
-        if (!stageEl || !live || !window.matchMedia('(pointer: fine)').matches) {
+        if (
+            !stageEl ||
+            !live ||
+            !window.matchMedia('(pointer: fine)').matches
+        ) {
             return;
         }
         let frame = 0;
@@ -176,8 +205,14 @@ export default function EpochHero({
                 y = ((clientY - rect.top) / rect.height) * 100;
             }
             const id = ++popId.current;
-            setPops((list) => [...list.slice(-7), { id, x, y, value: `+${spaced(value)}`, big: final }]);
-            window.setTimeout(() => setPops((list) => list.filter((p) => p.id !== id)), 1000);
+            setPops((list) => [
+                ...list.slice(-7),
+                { id, x, y, value: `+${spaced(value)}`, big: final },
+            ]);
+            window.setTimeout(
+                () => setPops((list) => list.filter((p) => p.id !== id)),
+                1000,
+            );
             setTotal((t) => t + 1);
             setShake((s) => s + 1);
             setHits(next);
@@ -190,9 +225,28 @@ export default function EpochHero({
 
     const sky = (
         <picture className="hx-sky">
-            {hero.poster_avif && <source type="image/avif" srcSet={hero.poster_avif} sizes={hero.poster_sizes} />}
-            {hero.poster_webp && <source type="image/webp" srcSet={hero.poster_webp} sizes={hero.poster_sizes} />}
-            <img src={hero.poster ?? undefined} alt="" width={hero.poster_width} height={hero.poster_height} fetchPriority="high" decoding="async" />
+            {hero.poster_avif && (
+                <source
+                    type="image/avif"
+                    srcSet={hero.poster_avif}
+                    sizes={hero.poster_sizes}
+                />
+            )}
+            {hero.poster_webp && (
+                <source
+                    type="image/webp"
+                    srcSet={hero.poster_webp}
+                    sizes={hero.poster_sizes}
+                />
+            )}
+            <img
+                src={hero.poster ?? undefined}
+                alt=""
+                width={hero.poster_width}
+                height={hero.poster_height}
+                fetchPriority="high"
+                decoding="async"
+            />
         </picture>
     );
     const word = (
@@ -202,24 +256,73 @@ export default function EpochHero({
     );
     const stone = hero.stone ? (
         <picture className="hx-s0">
-            {hero.stone.avif && <source type="image/avif" srcSet={hero.stone.avif} sizes={stoneSizes} />}
-            <img src={hero.stone.src} srcSet={hero.stone.webp ?? undefined} sizes={stoneSizes} alt={hero.stone.alt} width={960} height={960} decoding="async" draggable={false} />
+            {hero.stone.avif && (
+                <source
+                    type="image/avif"
+                    srcSet={hero.stone.avif}
+                    sizes={stoneSizes}
+                />
+            )}
+            <img
+                src={hero.stone.src}
+                srcSet={hero.stone.webp ?? undefined}
+                sizes={stoneSizes}
+                alt={hero.stone.alt}
+                width={960}
+                height={960}
+                decoding="async"
+                draggable={false}
+            />
         </picture>
     ) : null;
     const stageImg = (key: string, className: string) =>
-        stages[key] ? <img className={className} srcSet={stages[key]} sizes={stoneSizes} alt="" width={960} height={960} decoding="async" draggable={false} /> : null;
+        stages[key] ? (
+            <img
+                className={className}
+                srcSet={stages[key]}
+                sizes={stoneSizes}
+                alt=""
+                width={960}
+                height={960}
+                decoding="async"
+                draggable={false}
+            />
+        ) : null;
 
     const message = broken
-        ? text.broken.replace('{age}', age?.name ?? '').replace('{left}', String(Math.max(0, ages.length - 1)))
+        ? text.broken
+              .replace('{age}', age?.name ?? '')
+              .replace('{left}', String(Math.max(0, ages.length - 1)))
         : ageIndex > 0
           ? text.again
           : text.hint;
 
     return (
-        <section id="hero" className="hx" data-test="hero" data-live={live ? '' : undefined} aria-labelledby="hero-title">
-            <div ref={stageRef} className="hx-stage" data-stage={stage} style={{ '--left': left } as CSSProperties}>
+        <section
+            id="hero"
+            className="hx"
+            data-test="hero"
+            data-live={live ? '' : undefined}
+            aria-labelledby="hero-title"
+        >
+            <div
+                ref={stageRef}
+                className="hx-stage"
+                data-stage={stage}
+                style={{ '--left': left } as CSSProperties}
+            >
                 {boot ? <span ref={skySlot} /> : sky}
-                {loaded && hero.hills && <img className="hx-hills" srcSet={hero.hills} sizes="100vw" alt="" width={1920} height={687} decoding="async" />}
+                {loaded && hero.hills && (
+                    <img
+                        className="hx-hills"
+                        srcSet={hero.hills}
+                        sizes="100vw"
+                        alt=""
+                        width={1920}
+                        height={687}
+                        decoding="async"
+                    />
+                )}
                 <span className="hx-dusk" aria-hidden="true" />
                 {live && (
                     <span className="hx-embers" aria-hidden="true">
@@ -238,7 +341,13 @@ export default function EpochHero({
                         type="button"
                         className="hx-hit"
                         aria-label={`${text.hint}: ${age?.name ?? ''}, ${text.crust} ${Math.round(left * 100)}%`}
-                        onClick={(event) => strike(event.clientX || undefined, event.clientY || undefined, event.currentTarget)}
+                        onClick={(event) =>
+                            strike(
+                                event.clientX || undefined,
+                                event.clientY || undefined,
+                                event.currentTarget,
+                            )
+                        }
                         data-test="hero-strike"
                     >
                         <span ref={bodyRef} className="hx-body">
@@ -250,7 +359,11 @@ export default function EpochHero({
                                 </>
                             )}
                         </span>
-                        <span className="hx-flash" key={`f${ageIndex}${broken}`} aria-hidden="true" />
+                        <span
+                            className="hx-flash"
+                            key={`f${ageIndex}${broken}`}
+                            aria-hidden="true"
+                        />
                         {live && total === 0 && (
                             <>
                                 <span className="hx-ring" aria-hidden="true" />
@@ -260,10 +373,24 @@ export default function EpochHero({
                     </button>
                     <span className="hx-pops" aria-hidden="true">
                         {pops.map((pop) => (
-                            <span key={pop.id} className="hx-pop" data-big={pop.big ? '' : undefined} style={{ left: `${pop.x}%`, top: `${pop.y}%` }}>
+                            <span
+                                key={pop.id}
+                                className="hx-pop"
+                                data-big={pop.big ? '' : undefined}
+                                style={{ left: `${pop.x}%`, top: `${pop.y}%` }}
+                            >
                                 {pop.value}
                                 {live &&
-                                    Array.from({ length: 6 }, (_, i) => <i key={i} style={{ '--a': `${i * 60 + (pop.id % 7) * 9}deg` } as CSSProperties} />)}
+                                    Array.from({ length: 6 }, (_, i) => (
+                                        <i
+                                            key={i}
+                                            style={
+                                                {
+                                                    '--a': `${i * 60 + (pop.id % 7) * 9}deg`,
+                                                } as CSSProperties
+                                            }
+                                        />
+                                    ))}
                             </span>
                         ))}
                     </span>
@@ -271,10 +398,20 @@ export default function EpochHero({
 
                 <div className="hx-hud" aria-live="polite">
                     <div className="hx-hud-age">
-                        {age?.tool_thumb && <img src={age.tool_thumb} alt="" width={256} height={256} loading="lazy" decoding="async" />}
+                        {age?.tool_thumb && (
+                            <img
+                                src={age.tool_thumb}
+                                alt=""
+                                width={256}
+                                height={256}
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        )}
                         <p>
                             <span>
-                                {age ? `Age ${age.n}` : ''} · {total} {total === 1 ? text.strike : text.strikes}
+                                {age ? `Age ${age.n}` : ''} · {total}{' '}
+                                {total === 1 ? text.strike : text.strikes}
                             </span>
                             <strong>{age?.name}</strong>
                         </p>
@@ -316,13 +453,25 @@ export default function EpochHero({
                             </>
                         )}
                     </div>
-                    <p className="hx-note">{auth.user ? text.note_user : text.note_guest}</p>
+                    <p className="hx-note">
+                        {auth.user ? text.note_user : text.note_guest}
+                    </p>
                 </div>
 
                 <a className="hx-cue" href="#how-to-play">
                     {text.cue}
-                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" />
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="18"
+                        height="18"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M6 9l6 6 6-6"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                        />
                     </svg>
                 </a>
             </div>

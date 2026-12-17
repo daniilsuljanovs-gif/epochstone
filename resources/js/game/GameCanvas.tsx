@@ -358,7 +358,10 @@ export default function GameCanvas({
         return () => {
             offSound();
             document.removeEventListener('fullscreenchange', onFullscreen);
-            document.removeEventListener('webkitfullscreenchange', onFullscreen);
+            document.removeEventListener(
+                'webkitfullscreenchange',
+                onFullscreen,
+            );
             window.removeEventListener('keydown', onKey);
         };
     }, []);
@@ -371,9 +374,7 @@ export default function GameCanvas({
         const action = fullscreenElement()
             ? exitFullscreen()
             : enterFullscreen(frame);
-        action
-            .catch(() => {})
-            .finally(() => hostRef.current?.focus());
+        action.catch(() => {}).finally(() => hostRef.current?.focus());
     };
 
     // Pause on Esc and when the tab is hidden.
@@ -461,9 +462,7 @@ export default function GameCanvas({
             <div
                 className="relative aspect-[16/10] w-full"
                 style={
-                    isFullscreen
-                        ? { width: 'min(100vw, 160vh)' }
-                        : undefined
+                    isFullscreen ? { width: 'min(100vw, 160vh)' } : undefined
                 }
             >
                 <div
@@ -494,8 +493,8 @@ export default function GameCanvas({
                             {site.name}
                         </h2>
                         <p className="mt-2 max-w-md text-sm text-slate-300">
-                            Fly your drone, hold the arena against endless
-                            waves of enemies and outscore four rivals.
+                            Fly your drone, hold the arena against endless waves
+                            of enemies and outscore four rivals.
                         </p>
                         <Button
                             size="lg"
@@ -592,7 +591,11 @@ export default function GameCanvas({
                             onClick={toggleFullscreen}
                             aria-pressed={isFullscreen}
                             aria-label="Full screen"
-                            title={isFullscreen ? 'Exit full screen' : 'Full screen'}
+                            title={
+                                isFullscreen
+                                    ? 'Exit full screen'
+                                    : 'Full screen'
+                            }
                             className="inline-flex items-center gap-1 rounded-md bg-slate-900/70 px-2 py-1.5 text-xs hover:bg-slate-800"
                             data-test="game-fullscreen"
                         >
@@ -602,7 +605,9 @@ export default function GameCanvas({
                                 <Maximize className="size-4" />
                             )}
                             <span className={cn(compact && 'sr-only')}>
-                                {isFullscreen ? 'Exit full screen' : 'Full screen'}
+                                {isFullscreen
+                                    ? 'Exit full screen'
+                                    : 'Full screen'}
                             </span>
                         </button>
                     )}

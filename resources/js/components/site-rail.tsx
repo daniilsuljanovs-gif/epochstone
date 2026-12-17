@@ -45,7 +45,8 @@ function GameMenu({ currentPath }: { currentPath: string }) {
         return () => document.removeEventListener('pointerdown', onPointer);
     }, [open]);
 
-    const links = () => Array.from(root.current?.querySelectorAll('a') ?? []) as HTMLElement[];
+    const links = () =>
+        Array.from(root.current?.querySelectorAll('a') ?? []) as HTMLElement[];
     const focusLink = (index: number) => {
         const all = links();
         all[(index + all.length) % all.length]?.focus();
@@ -94,19 +95,37 @@ function GameMenu({ currentPath }: { currentPath: string }) {
                 aria-expanded={open}
                 aria-controls={id}
                 onClick={() => setOpen((v) => !v)}
-                className={cn('rail-link flex w-full items-center justify-between', (open || isCurrent) && 'is-on')}
+                className={cn(
+                    'rail-link flex w-full items-center justify-between',
+                    (open || isCurrent) && 'is-on',
+                )}
                 data-test="game-menu-button"
             >
                 Game
-                <ChevronDown className={cn('size-4 transition-transform', open && 'rotate-180')} aria-hidden="true" />
+                <ChevronDown
+                    className={cn(
+                        'size-4 transition-transform',
+                        open && 'rotate-180',
+                    )}
+                    aria-hidden="true"
+                />
             </button>
-            <ul id={id} hidden={!open} className="rail-sub" data-test="game-menu">
+            <ul
+                id={id}
+                hidden={!open}
+                className="rail-sub"
+                data-test="game-menu"
+            >
                 {gameLinks.map((item) => (
                     <li key={item.href}>
                         <Link
                             href={item.href}
                             onClick={() => setOpen(false)}
-                            aria-current={currentPath.startsWith(item.href) ? 'page' : undefined}
+                            aria-current={
+                                currentPath.startsWith(item.href)
+                                    ? 'page'
+                                    : undefined
+                            }
                             className="rail-link"
                         >
                             {item.label}
@@ -118,7 +137,13 @@ function GameMenu({ currentPath }: { currentPath: string }) {
     );
 }
 
-type Anchor = { el: HTMLElement; depth: number; layer: number; tone: string; plate: string | null };
+type Anchor = {
+    el: HTMLElement;
+    depth: number;
+    layer: number;
+    tone: string;
+    plate: string | null;
+};
 
 /**
  * Depth of the page on screen (home page only): every element with data-depth (the plates and
@@ -130,7 +155,12 @@ function useDepth(
     active: boolean,
     epoch: EpochData | undefined,
     scroll: EpochContent['scroll'] | undefined,
-    refs: { depth: HTMLElement | null; name: HTMLElement | null; marker: HTMLElement | null; root: HTMLElement | null }[],
+    refs: {
+        depth: HTMLElement | null;
+        name: HTMLElement | null;
+        marker: HTMLElement | null;
+        root: HTMLElement | null;
+    }[],
     floor: number,
 ): string | null {
     const [plate, setPlate] = useState<string | null>(null);
@@ -145,7 +175,9 @@ function useDepth(
         let lastTone = '';
         let lastPlate: string | null = null;
         const collect = () => {
-            anchors = Array.from(document.querySelectorAll<HTMLElement>('main [data-depth]')).map((el) => ({
+            anchors = Array.from(
+                document.querySelectorAll<HTMLElement>('main [data-depth]'),
+            ).map((el) => ({
                 el,
                 depth: Number(el.dataset.depth),
                 layer: Number(el.dataset.layer ?? 0),
@@ -170,19 +202,31 @@ function useDepth(
             const b = anchors[i + 1];
             let depth = a?.depth ?? 0;
             if (a && b && b.depth > a.depth && tops[i + 1] > tops[i]) {
-                const f = Math.min(1, Math.max(0, (line - tops[i]) / (tops[i + 1] - tops[i])));
+                const f = Math.min(
+                    1,
+                    Math.max(0, (line - tops[i]) / (tops[i + 1] - tops[i])),
+                );
                 depth = a.depth + (b.depth - a.depth) * f;
             }
             const name = a ? layerName(epoch, a.layer, scroll) : scroll.surface;
-            const label = a && a.layer > 0 && a.layer <= epoch.ages.length ? `${scroll.age} ${a.layer} · ${name}` : name;
+            const label =
+                a && a.layer > 0 && a.layer <= epoch.ages.length
+                    ? `${scroll.age} ${a.layer} · ${name}`
+                    : name;
             for (const r of refs) {
                 if (r.depth) {
-                    r.depth.textContent = metres(Math.round(depth / 10) * 10, scroll.metres);
+                    r.depth.textContent = metres(
+                        Math.round(depth / 10) * 10,
+                        scroll.metres,
+                    );
                 }
                 if (r.name && label !== lastName) {
                     r.name.textContent = label;
                 }
-                r.marker?.style.setProperty('--at', String(Math.min(1, depth / floor)));
+                r.marker?.style.setProperty(
+                    '--at',
+                    String(Math.min(1, depth / floor)),
+                );
             }
             lastName = label;
             // the rail takes the tone of the layer it sits beside
@@ -227,13 +271,40 @@ function useDepth(
 }
 
 /** The core as a bar: one segment per layer, as thick as its metres, coloured by its age. */
-function CoreBar({ epoch, floor, vertical }: { epoch: EpochData; floor: number; vertical: boolean }) {
+function CoreBar({
+    epoch,
+    floor,
+    vertical,
+}: {
+    epoch: EpochData;
+    floor: number;
+    vertical: boolean;
+}) {
     return (
-        <span className={vertical ? 'gauge-bar' : 'gauge-strip'} aria-hidden="true">
+        <span
+            className={vertical ? 'gauge-bar' : 'gauge-strip'}
+            aria-hidden="true"
+        >
             {epoch.ages.map((age) => (
-                <i key={age.n} style={{ '--c': age.light, '--s': age.metres / floor } as CSSProperties} />
+                <i
+                    key={age.n}
+                    style={
+                        {
+                            '--c': age.light,
+                            '--s': age.metres / floor,
+                        } as CSSProperties
+                    }
+                />
             ))}
-            <i className="gauge-deep" style={{ '--s': 1 - layerTop(epoch, epoch.ages.length + 1) / floor } as CSSProperties} />
+            <i
+                className="gauge-deep"
+                style={
+                    {
+                        '--s':
+                            1 - layerTop(epoch, epoch.ages.length + 1) / floor,
+                    } as CSSProperties
+                }
+            />
         </span>
     );
 }
@@ -249,12 +320,17 @@ export default function SiteRail() {
     const { auth, site } = page.props;
     const currentPath = page.url.split(/[?#]/)[0];
     const isHome = page.component === 'welcome';
-    const props = page.props as unknown as { epoch?: EpochData; home?: EpochContent };
+    const props = page.props as unknown as {
+        epoch?: EpochData;
+        home?: EpochContent;
+    };
     const epoch = isHome ? props.epoch : undefined;
     const scroll = isHome ? props.home?.scroll : undefined;
     const [open, setOpen] = useState(false);
     const [plates, setPlates] = useState<{ id: string; label: string }[]>([]);
-    const links = nav.filter((item) => item.href !== '/shop' || site.shop_visible);
+    const links = nav.filter(
+        (item) => item.href !== '/shop' || site.shop_visible,
+    );
 
     const railRef = useRef<HTMLElement>(null);
     const barRef = useRef<HTMLDivElement>(null);
@@ -267,12 +343,29 @@ export default function SiteRail() {
     // the floor of the gauge: the top of the last plate's layer plus one Deep layer
     const lastLayer = scroll?.blocks[scroll.blocks.length - 1]?.layer ?? 30;
     const floor = epoch ? layerTop(epoch, lastLayer + 1) : 1;
-    const [holders, setHolders] = useState<{ depth: HTMLElement | null; name: HTMLElement | null; marker: HTMLElement | null; root: HTMLElement | null }[]>([]);
+    const [holders, setHolders] = useState<
+        {
+            depth: HTMLElement | null;
+            name: HTMLElement | null;
+            marker: HTMLElement | null;
+            root: HTMLElement | null;
+        }[]
+    >([]);
 
     useEffect(() => {
         setHolders([
-            { depth: depthA.current, name: nameA.current, marker: markA.current, root: railRef.current },
-            { depth: depthB.current, name: nameB.current, marker: markB.current, root: barRef.current },
+            {
+                depth: depthA.current,
+                name: nameA.current,
+                marker: markA.current,
+                root: railRef.current,
+            },
+            {
+                depth: depthB.current,
+                name: nameB.current,
+                marker: markB.current,
+                root: barRef.current,
+            },
         ]);
     }, [isHome]);
 
@@ -283,7 +376,11 @@ export default function SiteRail() {
             return;
         }
         const timer = window.setTimeout(() => {
-            setPlates(scroll.blocks.filter((b) => document.getElementById(b.id)).map((b) => ({ id: b.id, label: b.label })));
+            setPlates(
+                scroll.blocks
+                    .filter((b) => document.getElementById(b.id))
+                    .map((b) => ({ id: b.id, label: b.label })),
+            );
         }, 0);
 
         return () => window.clearTimeout(timer);
@@ -293,18 +390,33 @@ export default function SiteRail() {
         setOpen(false);
     }, [currentPath]);
 
-    const current = useDepth(isHome && holders.length > 0, epoch, scroll, holders, floor);
+    const current = useDepth(
+        isHome && holders.length > 0,
+        epoch,
+        scroll,
+        holders,
+        floor,
+    );
 
     const account = auth.user ? (
         <>
-            <Link href="/account/wallet" className="rail-balance mono" data-test="header-balance">
+            <Link
+                href="/account/wallet"
+                className="rail-balance mono"
+                data-test="header-balance"
+            >
                 <CoinIcon className="size-5" />
                 {formatNumber(auth.user.balance)} <span>{site.coin.name}</span>
             </Link>
             <Link href="/account" className="rail-link">
                 My account
             </Link>
-            <Link href="/logout" method="post" as="button" className="rail-link text-left">
+            <Link
+                href="/logout"
+                method="post"
+                as="button"
+                className="rail-link text-left"
+            >
                 Log out
             </Link>
         </>
@@ -321,8 +433,17 @@ export default function SiteRail() {
 
     return (
         <>
-            <aside ref={railRef} className="rail" data-tone={isHome ? 'light' : 'dark'} aria-label={site.name}>
-                <Link href="/" aria-label={`${site.name} home`} className="rail-mark">
+            <aside
+                ref={railRef}
+                className="rail"
+                data-tone={isHome ? 'light' : 'dark'}
+                aria-label={site.name}
+            >
+                <Link
+                    href="/"
+                    aria-label={`${site.name} home`}
+                    className="rail-mark"
+                >
                     <SiteLogoIcon className="size-9" />
                     <span>{site.name}</span>
                 </Link>
@@ -334,8 +455,15 @@ export default function SiteRail() {
                         <Link
                             key={item.href}
                             href={item.href}
-                            className={cn('rail-link', currentPath.startsWith(item.href) && 'is-on')}
-                            aria-current={currentPath.startsWith(item.href) ? 'page' : undefined}
+                            className={cn(
+                                'rail-link',
+                                currentPath.startsWith(item.href) && 'is-on',
+                            )}
+                            aria-current={
+                                currentPath.startsWith(item.href)
+                                    ? 'page'
+                                    : undefined
+                            }
                         >
                             {item.label}
                         </Link>
@@ -348,8 +476,20 @@ export default function SiteRail() {
                         <ol>
                             {plates.map((p, i) => (
                                 <li key={p.id}>
-                                    <a href={`#${p.id}`} className={cn(current === p.id && 'is-on')} aria-current={current === p.id ? 'location' : undefined}>
-                                        <span className="mono">{roman(i + 1)}</span>
+                                    <a
+                                        href={`#${p.id}`}
+                                        className={cn(
+                                            current === p.id && 'is-on',
+                                        )}
+                                        aria-current={
+                                            current === p.id
+                                                ? 'location'
+                                                : undefined
+                                        }
+                                    >
+                                        <span className="mono">
+                                            {roman(i + 1)}
+                                        </span>
                                         {p.label}
                                     </a>
                                 </li>
@@ -364,7 +504,11 @@ export default function SiteRail() {
                     <div className="gauge" aria-hidden="true">
                         <p className="gauge-label mono">{scroll.label}</p>
                         <div className="gauge-body">
-                            <span ref={markA} className="gauge-track" style={{ '--at': 0 } as CSSProperties}>
+                            <span
+                                ref={markA}
+                                className="gauge-track"
+                                style={{ '--at': 0 } as CSSProperties}
+                            >
                                 <CoreBar epoch={epoch} floor={floor} vertical />
                                 <b className="gauge-marker" />
                             </span>
@@ -381,9 +525,17 @@ export default function SiteRail() {
                 )}
             </aside>
 
-            <div ref={barRef} className="topbar" data-tone={isHome ? 'light' : 'dark'}>
+            <div
+                ref={barRef}
+                className="topbar"
+                data-tone={isHome ? 'light' : 'dark'}
+            >
                 <div className="topbar-row">
-                    <Link href="/" aria-label={`${site.name} home`} className="rail-mark">
+                    <Link
+                        href="/"
+                        aria-label={`${site.name} home`}
+                        className="rail-mark"
+                    >
                         <SiteLogoIcon className="size-7" />
                         <span>{site.name}</span>
                     </Link>
@@ -404,7 +556,11 @@ export default function SiteRail() {
                     </button>
                 </div>
                 {isHome && epoch && (
-                    <span ref={markB} className="topbar-track" style={{ '--at': 0 } as CSSProperties}>
+                    <span
+                        ref={markB}
+                        className="topbar-track"
+                        style={{ '--at': 0 } as CSSProperties}
+                    >
                         <CoreBar epoch={epoch} floor={floor} vertical={false} />
                         <b className="gauge-marker" />
                     </span>
@@ -419,7 +575,11 @@ export default function SiteRail() {
                                         href={item.href}
                                         className="rail-link"
                                         onClick={() => setOpen(false)}
-                                        aria-current={currentPath.startsWith(item.href) ? 'page' : undefined}
+                                        aria-current={
+                                            currentPath.startsWith(item.href)
+                                                ? 'page'
+                                                : undefined
+                                        }
                                     >
                                         {item.label}
                                     </Link>
@@ -427,7 +587,11 @@ export default function SiteRail() {
                             ))}
                         </ul>
                         {links.map((item) => (
-                            <Link key={item.href} href={item.href} className="rail-link">
+                            <Link
+                                key={item.href}
+                                href={item.href}
+                                className="rail-link"
+                            >
                                 {item.label}
                             </Link>
                         ))}

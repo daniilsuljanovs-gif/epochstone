@@ -33,7 +33,7 @@ export default function AccountIndex({
                 {missing.length > 0 && (
                     <div
                         role="alert"
-                        className="rounded-md border border-brand-500/40 bg-brand-500/10 p-4 text-sm text-brand-200"
+                        className="border-brand-500/40 bg-brand-500/10 text-brand-200 rounded-md border p-4 text-sm"
                     >
                         Complete your profile to be able to pay. Missing or
                         invalid:{' '}

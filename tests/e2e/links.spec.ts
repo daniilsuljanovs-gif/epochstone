@@ -7,9 +7,10 @@ import type { Page } from '@playwright/test';
  * Also checks that every page has the footer with all legal links.
  */
 const config = readFileSync('site.config.php', 'utf8');
-const reviewerEmail = /'reviewer'\s*=>\s*\[\s*'email'\s*=>\s*(?:env\('REVIEWER_EMAIL',\s*)?'([^']+)'/.exec(
-    config,
-)![1];
+const reviewerEmail =
+    /'reviewer'\s*=>\s*\[\s*'email'\s*=>\s*(?:env\('REVIEWER_EMAIL',\s*)?'([^']+)'/.exec(
+        config,
+    )![1];
 const reviewerPassword = process.env.REVIEWER_PASSWORD!;
 // shop.guest_visible in site.config.php: false hides prices, packages and the catalog from guests.
 const shopForGuests = /'guest_visible'\s*=>\s*true/.test(config);
@@ -167,8 +168,12 @@ test('guest home: no prices or catalog while the shop is hidden, no demo, no AI 
     );
     await expect(main).not.toContainText(/\bAI\b|computer-controlled/);
     // Epochstone board (task 14): ten cores hang from the surface, no podium; the list has all ten
-    await expect(page.getByTestId('leaderboard').locator('.lb-cores > li')).toHaveCount(10);
-    await expect(page.getByTestId('leaderboard').locator('tbody tr')).toHaveCount(10);
+    await expect(
+        page.getByTestId('leaderboard').locator('.lb-cores > li'),
+    ).toHaveCount(10);
+    await expect(
+        page.getByTestId('leaderboard').locator('tbody tr'),
+    ).toHaveCount(10);
     if (!shopForGuests) {
         await expect(page.locator('#shop-items')).toHaveCount(0);
         await expect(page.locator('#prices')).toHaveCount(0);

@@ -12,7 +12,10 @@ export function unlockAudio(): void {
         return;
     }
     if (!ctx) {
-        const Ctor: AudioCtor | undefined = window.AudioContext ?? (window as unknown as { webkitAudioContext?: AudioCtor }).webkitAudioContext;
+        const Ctor: AudioCtor | undefined =
+            window.AudioContext ??
+            (window as unknown as { webkitAudioContext?: AudioCtor })
+                .webkitAudioContext;
         if (!Ctor) {
             return;
         }
@@ -67,7 +70,8 @@ export function zzfx(
     const buffer = ctx.createBuffer(1, length, RATE);
     const data = buffer.getChannelData(0);
 
-    let f = (frequency * (1 + randomness * (2 * Math.random() - 1)) * TAU) / RATE;
+    let f =
+        (frequency * (1 + randomness * (2 * Math.random() - 1)) * TAU) / RATE;
     let sl = (slide * 500 * TAU) / RATE / RATE;
     const dsl = (deltaSlide * 500 * TAU) / RATE ** 3;
     const jump = (pitchJump * TAU) / RATE;
@@ -95,7 +99,14 @@ export function zzfx(
                 w = Math.sin(phase);
         }
         w = Math.sign(w) * Math.abs(w) ** shapeCurve;
-        const env = i < a ? i / a : i < a + d ? 1 - ((i - a) / Math.max(1, d)) * (1 - sustainVolume) : i < a + d + s ? sustainVolume : ((length - i) / r) * sustainVolume;
+        const env =
+            i < a
+                ? i / a
+                : i < a + d
+                  ? 1 - ((i - a) / Math.max(1, d)) * (1 - sustainVolume)
+                  : i < a + d + s
+                    ? sustainVolume
+                    : ((length - i) / r) * sustainVolume;
         data[i] = w * env * gain;
 
         sl += dsl;

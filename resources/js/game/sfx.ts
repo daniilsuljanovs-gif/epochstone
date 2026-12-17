@@ -21,7 +21,10 @@ const SOUNDS = {
     pickup: [0.3, 0, 1250, 0, 0.02, 0.06, 0, 1, 0, 0, 420, 0.03],
     playerHit: [0.6, 0.1, 130, 0, 0.05, 0.2, 3, 2, -10, 0, 0, 0, 0, 0.8],
     waveStart: [0.45, 0, 440, 0.02, 0.1, 0.2, 1, 1, 0, 0, 220, 0.08],
-    boss: [0.7, 0, 70, 0.05, 0.4, 0.6, 2, 1, 2, 0, 0, 0, 0.15, 0, 0, 0, 0, 1, 0, 0.5],
+    boss: [
+        0.7, 0, 70, 0.05, 0.4, 0.6, 2, 1, 2, 0, 0, 0, 0.15, 0, 0, 0, 0, 1, 0,
+        0.5,
+    ],
     extraLife: [0.5, 0, 520, 0.02, 0.15, 0.3, 0, 1, 0, 0, 260, 0.06, 0.12],
     gameOver: [0.6, 0, 300, 0.02, 0.3, 0.6, 2, 1, -2],
     purchase: [0.45, 0, 780, 0, 0.05, 0.12, 0, 1, 0, 0, 600, 0.04],
@@ -62,7 +65,8 @@ function render(params: ZzfxParams, rate: number): Float32Array {
 
     slide *= (500 * PI2) / rate / rate;
     const startSlide = slide;
-    frequency *= ((1 + randomness * 2 * Math.random() - randomness) * PI2) / rate;
+    frequency *=
+        ((1 + randomness * 2 * Math.random() - randomness) * PI2) / rate;
     let startFrequency = frequency;
     attack = attack * rate + 9;
     decay *= rate;
@@ -94,7 +98,7 @@ function render(params: ZzfxParams, rate: number): Float32Array {
                     : shape === 1
                       ? 1 - 4 * Math.abs(Math.round(t / PI2) - t / PI2)
                       : shape === 2
-                        ? 1 - ((((2 * t) / PI2) % 2) + 2) % 2
+                        ? 1 - (((((2 * t) / PI2) % 2) + 2) % 2)
                         : shape === 3
                           ? Math.max(Math.min(Math.tan(t), 1), -1)
                           : Math.sin(phase ** 3);
@@ -118,7 +122,10 @@ function render(params: ZzfxParams, rate: number): Float32Array {
                 envelope;
             if (delay) {
                 const back = i - delay < 0 ? 0 : out[(i - delay) | 0];
-                s = s / 2 + (i < length - delay ? 1 : (length - i) / delay) * back / 2;
+                s =
+                    s / 2 +
+                    ((i < length - delay ? 1 : (length - i) / delay) * back) /
+                        2;
             }
         }
         out[i] = s;
@@ -170,8 +177,11 @@ export function unlockAudio(): void {
         if (!context) {
             const Ctx =
                 window.AudioContext ??
-                (window as unknown as { webkitAudioContext?: typeof AudioContext })
-                    .webkitAudioContext;
+                (
+                    window as unknown as {
+                        webkitAudioContext?: typeof AudioContext;
+                    }
+                ).webkitAudioContext;
             if (!Ctx) {
                 return;
             }
@@ -213,7 +223,11 @@ export function sfx(name: SoundName): void {
         let buffer = buffers.get(name);
         if (!buffer) {
             const samples = render(SOUNDS[name], context.sampleRate);
-            buffer = context.createBuffer(1, Math.max(1, samples.length), context.sampleRate);
+            buffer = context.createBuffer(
+                1,
+                Math.max(1, samples.length),
+                context.sampleRate,
+            );
             buffer.getChannelData(0).set(samples);
             buffers.set(name, buffer);
         }

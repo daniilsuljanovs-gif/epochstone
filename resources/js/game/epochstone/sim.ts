@@ -27,12 +27,21 @@ export interface Strategy {
     useEvents: boolean;
 }
 
-export const GREEDY: Strategy = { clicksPerSecond: 5, activeSeconds: 300, useEvents: true };
+export const GREEDY: Strategy = {
+    clicksPerSecond: 5,
+    activeSeconds: 300,
+    useEvents: true,
+};
 
 /** Same bot and rules as balance-sim.py (no events, no Heart Seam) for the comparison test. */
 export const PY_RULES: Rules = { heartSeam: false, events: false };
 
-export function simulateAges(strategy: Strategy = GREEDY, ages = 25, rules: Rules = { heartSeam: true, events: true }, maxSecondsPerAge = 3600 * 48): AgeResult[] {
+export function simulateAges(
+    strategy: Strategy = GREEDY,
+    ages = 25,
+    rules: Rules = { heartSeam: true, events: true },
+    maxSecondsPerAge = 3600 * 48,
+): AgeResult[] {
     const e = new Engine(newSnapshot(12345), rules);
     const out: AgeResult[] = [];
 
@@ -71,7 +80,9 @@ export function simulateAges(strategy: Strategy = GREEDY, ages = 25, rules: Rule
     return out;
 }
 
-export function botTarget(e: Engine): 'stone' | 'fault' | 'node' | 'geode' | 'spark' {
+export function botTarget(
+    e: Engine,
+): 'stone' | 'fault' | 'node' | 'geode' | 'spark' {
     if (e.openSpark() >= 0) {
         return 'spark';
     }
@@ -93,7 +104,11 @@ export function buyGreedy(e: Engine, active: boolean): void {
     for (let guard = 0; guard < 2000; guard++) {
         const best = bestWorker(e);
         const tcost = e.toolPrice(1);
-        if (tcost <= e.s.rubble && active && (best === null || tcost < best.cost)) {
+        if (
+            tcost <= e.s.rubble &&
+            active &&
+            (best === null || tcost < best.cost)
+        ) {
             e.upgradeTool(1);
             continue;
         }
@@ -105,7 +120,10 @@ export function buyGreedy(e: Engine, active: boolean): void {
     }
 }
 
-export function summary(results: AgeResult[]): { minutes: number[]; total120: number } {
+export function summary(results: AgeResult[]): {
+    minutes: number[];
+    total120: number;
+} {
     const minutes = results.map((r) => r.seconds / 60);
     const total120 = minutes.slice(0, 20).reduce((a, b) => a + b, 0) / 60;
 

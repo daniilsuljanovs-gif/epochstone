@@ -24,9 +24,18 @@ import {
     toolBulkCost,
 } from './economy';
 
-export type AbilityKey = 'fire_rush' | 'work_song' | 'rockfall' | 'tireless_hands';
+export type AbilityKey =
+    | 'fire_rush'
+    | 'work_song'
+    | 'rockfall'
+    | 'tireless_hands';
 
-export const ABILITIES: AbilityKey[] = ['fire_rush', 'work_song', 'rockfall', 'tireless_hands'];
+export const ABILITIES: AbilityKey[] = [
+    'fire_rush',
+    'work_song',
+    'rockfall',
+    'tireless_hands',
+];
 
 /** State the server stores and sends (game_states row). */
 export interface Snapshot {
@@ -138,14 +147,24 @@ export class Engine {
     /** strikes allowed right now: refills 15 per second up to 5 (server: clicks <= 15 * s + 5) */
     private strikeTokens = 5;
     private autoCarry = 0;
-    private faultCache: { age: number; keen: number; until: number; times: number[] } | null = null;
-    private geodeCache: { age: number; until: number; times: number[] } | null = null;
-    private sparkCache: { age: number; until: number; times: number[] } | null = null;
+    private faultCache: {
+        age: number;
+        keen: number;
+        until: number;
+        times: number[];
+    } | null = null;
+    private geodeCache: { age: number; until: number; times: number[] } | null =
+        null;
+    private sparkCache: { age: number; until: number; times: number[] } | null =
+        null;
     private caughtFault = new Set<number>();
     private geodeHits = new Map<number, number>();
     private takenSpark = new Set<number>();
 
-    constructor(snapshot: Snapshot, rules: Rules = { heartSeam: true, events: true }) {
+    constructor(
+        snapshot: Snapshot,
+        rules: Rules = { heartSeam: true, events: true },
+    ) {
         this.s = snapshot;
         this.rules = rules;
     }
@@ -157,7 +176,10 @@ export class Engine {
     }
 
     crust(): number {
-        return this.rules.heartSeam ? crust(this.s.age) : ECON.age.crust_base * Math.pow(ECON.age.crust_growth, this.s.age - 1);
+        return this.rules.heartSeam
+            ? crust(this.s.age)
+            : ECON.age.crust_base *
+                  Math.pow(ECON.age.crust_growth, this.s.age - 1);
     }
 
     /** 0..1 share of the Crust already broken */
@@ -193,14 +215,28 @@ export class Engine {
 
     hasAbility(key: AbilityKey): boolean {
         if (key === 'fire_rush') {
-            return this.s.max_age >= ECON.abilities.fire_rush.from_age || this.s.abilities_owned.includes(key);
+            return (
+                this.s.max_age >= ECON.abilities.fire_rush.from_age ||
+                this.s.abilities_owned.includes(key)
+            );
         }
 
         return this.s.abilities_owned.includes(key);
     }
 
     active(): Active {
-        const timed = this.rules.events ? timedEffects(this.s.seed, this.s.age, this.s.age_time, this.s.mods) : { sharpStart: this.s.mods.perk === 'sharp_start' && this.s.age_time < ECON.shop.sharp_start.seconds };
+        const timed = this.rules.events
+            ? timedEffects(
+                  this.s.seed,
+                  this.s.age,
+                  this.s.age_time,
+                  this.s.mods,
+              )
+            : {
+                  sharpStart:
+                      this.s.mods.perk === 'sharp_start' &&
+                      this.s.age_time < ECON.shop.sharp_start.seconds,
+              };
 
         return {
             ...timed,
@@ -211,13 +247,26 @@ export class Engine {
     }
 
     dps(): number {
-        return dps(this.s.workers, this.s.age, this.s.echoes, this.s.mods, this.active());
+        return dps(
+            this.s.workers,
+            this.s.age,
+            this.s.echoes,
+            this.s.mods,
+            this.active(),
+        );
     }
 
     click(): number {
         const a = this.active();
 
-        return clickDamage(this.s.tool, this.s.age, this.s.echoes, this.s.mods, a, dps(this.s.workers, this.s.age, this.s.echoes, this.s.mods, a));
+        return clickDamage(
+            this.s.tool,
+            this.s.age,
+            this.s.echoes,
+            this.s.mods,
+            a,
+            dps(this.s.workers, this.s.age, this.s.echoes, this.s.mods, a),
+        );
     }
 
     // ------------------------------------------------------------------ events on the stone
@@ -227,8 +276,24 @@ export class Engine {
         const keen = this.s.mods.keen_eye;
         if (kind === 'fault_line') {
             const c = this.faultCache;
-            if (!c || c.age !== this.s.age || c.keen !== keen || c.until < this.s.age_time + 30) {
-                this.faultCache = { age: this.s.age, keen, until, times: eventTimes('fault_line', this.s.seed, this.s.age, until, keen) };
+            if (
+                !c ||
+                c.age !== this.s.age ||
+                c.keen !== keen ||
+                c.until < this.s.age_time + 30
+            ) {
+                this.faultCache = {
+                    age: this.s.age,
+                    keen,
+                    until,
+                    times: eventTimes(
+                        'fault_line',
+                        this.s.seed,
+                        this.s.age,
+                        until,
+                        keen,
+                    ),
+                };
             }
 
             return this.faultCache!.times;
@@ -236,7 +301,11 @@ export class Engine {
         const cacheKey = kind === 'geode' ? 'geodeCache' : 'sparkCache';
         const c = this[cacheKey];
         if (!c || c.age !== this.s.age || c.until < this.s.age_time + 30) {
-            this[cacheKey] = { age: this.s.age, until, times: eventTimes(kind, this.s.seed, this.s.age, until) };
+            this[cacheKey] = {
+                age: this.s.age,
+                until,
+                times: eventTimes(kind, this.s.seed, this.s.age, until),
+            };
         }
 
         return this[cacheKey]!.times;
@@ -277,7 +346,10 @@ export class Engine {
             if (times[i] <= t) {
                 const hits = this.geodeHits.get(i) ?? 0;
 
-                return t < times[i] + ECON.events.geode.window && hits < ECON.events.geode.hits ? i : -1;
+                return t < times[i] + ECON.events.geode.window &&
+                    hits < ECON.events.geode.hits
+                    ? i
+                    : -1;
             }
         }
 
@@ -296,7 +368,10 @@ export class Engine {
         const times = this.times('echo_spark');
         for (let i = times.length - 1; i >= 0; i--) {
             if (times[i] <= t) {
-                return t < times[i] + ECON.events.echo_spark.duration && !this.takenSpark.has(i) ? i : -1;
+                return t < times[i] + ECON.events.echo_spark.duration &&
+                    !this.takenSpark.has(i)
+                    ? i
+                    : -1;
             }
         }
 
@@ -310,11 +385,15 @@ export class Engine {
         if (dt <= 0) {
             return 0;
         }
-        this.strikeTokens = Math.min(5, this.strikeTokens + dt * ECON.click.max_per_second);
+        this.strikeTokens = Math.min(
+            5,
+            this.strikeTokens + dt * ECON.click.max_per_second,
+        );
         const dmg = this.dps() * dt;
         this.deal(dmg);
         if (this.abilityActive('tireless_hands')) {
-            this.autoCarry += dt * ECON.abilities.tireless_hands.auto_per_second;
+            this.autoCarry +=
+                dt * ECON.abilities.tireless_hands.auto_per_second;
             const hits = Math.floor(this.autoCarry);
             this.autoCarry -= hits;
             if (hits > 0) {
@@ -368,11 +447,17 @@ export class Engine {
             const f = this.openFault();
             if (f >= 0) {
                 this.caughtFault.add(f);
-                damage = base * ECON.events.fault_line.click_mult + this.dps() * ECON.events.fault_line.dps_seconds;
+                damage =
+                    base * ECON.events.fault_line.click_mult +
+                    this.dps() * ECON.events.fault_line.dps_seconds;
                 crit = true;
                 this.pending.fault_lines += 1;
             }
-        } else if (target === 'node' && this.heartSeamAge() && this.s.heart_nodes < ECON.heart_seam.nodes) {
+        } else if (
+            target === 'node' &&
+            this.heartSeamAge() &&
+            this.s.heart_nodes < ECON.heart_seam.nodes
+        ) {
             this.s.node_hits += 1;
             if (this.s.node_hits >= ECON.heart_seam.hits_per_node) {
                 this.s.node_hits = 0;
@@ -412,7 +497,10 @@ export class Engine {
 
     /** m = count or 'max'. Returns how many were hired. */
     hire(i: number, m: number | 'max'): number {
-        const count = m === 'max' ? maxAfford(i, this.s.workers[i], this.s.rubble, this.s.age) : m;
+        const count =
+            m === 'max'
+                ? maxAfford(i, this.s.workers[i], this.s.rubble, this.s.age)
+                : m;
         if (count <= 0) {
             return 0;
         }
@@ -478,7 +566,10 @@ export class Engine {
         this.s.flasks -= 1;
         this.pending.flasks += 1;
         // current worker damage without temporary multipliers (the server counts it the same way)
-        this.deal(dps(this.s.workers, this.s.age, this.s.echoes, this.s.mods) * ECON.shop.time_flask.dps_seconds);
+        this.deal(
+            dps(this.s.workers, this.s.age, this.s.echoes, this.s.mods) *
+                ECON.shop.time_flask.dps_seconds,
+        );
 
         return true;
     }

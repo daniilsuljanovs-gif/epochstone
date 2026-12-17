@@ -182,7 +182,9 @@ export default function PackageGrid({
                         <fact.icon className="mt-1 size-5 shrink-0 text-brand" />
                         <div>
                             <p className="font-semibold">{fact.title}</p>
-                            <p className="text-[0.9375rem] text-dim">{fact.text}</p>
+                            <p className="text-[0.9375rem] text-dim">
+                                {fact.text}
+                            </p>
                         </div>
                     </li>
                 ))}

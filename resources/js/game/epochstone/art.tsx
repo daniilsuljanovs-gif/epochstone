@@ -12,9 +12,11 @@ export const art = {
     era: (n: number) => `/game/eras/era-${pad2(n)}.webp`,
     eraSmall: (n: number) => `/game/eras/era-${pad2(n)}-960.webp`,
     tool: (n: number) => `/game/tools/tool-${pad2(n)}.webp`,
-    worker: (group: string, i: number) => `/img/workers/worker-${group}-${i}.webp`,
+    worker: (group: string, i: number) =>
+        `/img/workers/worker-${group}-${i}.webp`,
     /** Ages 1-2 share relic-01, 3-4 relic-02 and so on; Deep Strata go round the ten again. */
-    relic: (age: number) => `/img/relics/relic-${pad2(((Math.ceil(age / 2) - 1) % 10) + 1)}.webp`,
+    relic: (age: number) =>
+        `/img/relics/relic-${pad2(((Math.ceil(age / 2) - 1) % 10) + 1)}.webp`,
     rival: (key: string) => `/img/rivals/rival-${key}.webp`,
     skin: (key: string) => `/img/skins/skin-${key}.webp`,
     icon: (key: string) => `/img/icons/icon-${key}.webp`,
@@ -30,11 +32,16 @@ export const art = {
  * at a time, skipped on Save-Data.
  */
 export function preloadRelics(): () => void {
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const conn = (
+        navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection;
     if (conn?.saveData) {
         return () => {};
     }
-    const files = [...Array.from({ length: 10 }, (_, i) => art.relic(i * 2 + 1)), art.heart];
+    const files = [
+        ...Array.from({ length: 10 }, (_, i) => art.relic(i * 2 + 1)),
+        art.heart,
+    ];
     let stopped = false;
     let timer = 0;
     const next = (i: number) => {
@@ -43,7 +50,8 @@ export function preloadRelics(): () => void {
         }
         const img = new Image();
         img.decoding = 'async';
-        (img as HTMLImageElement & { fetchPriority?: string }).fetchPriority = 'low';
+        (img as HTMLImageElement & { fetchPriority?: string }).fetchPriority =
+            'low';
         img.onload = img.onerror = () => next(i + 1);
         img.src = files[i];
     };
@@ -83,7 +91,12 @@ function hue(hex: string): number {
         return 30;
     }
     const d = max - min;
-    let h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    let h =
+        max === r
+            ? (g - b) / d + (g < b ? 6 : 0)
+            : max === g
+              ? (b - r) / d + 2
+              : (r - g) / d + 4;
     h *= 60;
 
     return h;
@@ -107,7 +120,13 @@ interface ArtProps {
 function ArtImage({ src, alt, className, style, eager, test }: ArtProps) {
     const [failed, setFailed] = useState(false);
     if (failed) {
-        return <span aria-hidden="true" className={cn('block rounded-md bg-edge/50', className)} style={style} />;
+        return (
+            <span
+                aria-hidden="true"
+                className={cn('block rounded-md bg-edge/50', className)}
+                style={style}
+            />
+        );
     }
 
     return (

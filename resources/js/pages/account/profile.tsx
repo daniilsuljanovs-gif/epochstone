@@ -70,7 +70,7 @@ export default function ProfilePage({
             {missing.length > 0 && (
                 <div
                     role="alert"
-                    className="mb-4 rounded-md border border-brand-500/40 bg-brand-500/10 p-4 text-sm text-brand-200"
+                    className="border-brand-500/40 bg-brand-500/10 text-brand-200 mb-4 rounded-md border p-4 text-sm"
                 >
                     Payment is available once these fields are filled in
                     correctly:{' '}

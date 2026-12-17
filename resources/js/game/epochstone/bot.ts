@@ -15,7 +15,11 @@ export function bestWorker(e: Engine): { i: number; cost: number } | null {
             continue;
         }
         const k = s.workers[i];
-        const gain = ECON.workers[i].dps * ageScale(s.age) * m * (milestoneMult(k + 1) * (k + 1) - milestoneMult(k) * k);
+        const gain =
+            ECON.workers[i].dps *
+            ageScale(s.age) *
+            m *
+            (milestoneMult(k + 1) * (k + 1) - milestoneMult(k) * k);
         const v = gain / cost;
         if (best === null || v > best.v) {
             best = { i, cost, v };

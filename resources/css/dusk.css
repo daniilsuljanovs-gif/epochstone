@@ -11,12 +11,23 @@
     position: absolute;
     inset: 8% 4% 2%;
     border-radius: 50%;
-    background: radial-gradient(closest-side, rgb(255 190 100 / 0.42), rgb(255 120 40 / 0.16) 50%, rgb(255 120 40 / 0.05) 72%, transparent);
+    background: radial-gradient(
+        closest-side,
+        rgb(255 190 100 / 0.42),
+        rgb(255 120 40 / 0.16) 50%,
+        rgb(255 120 40 / 0.05) 72%,
+        transparent
+    );
     animation: hx-breathe 4.5s ease-in-out infinite;
     pointer-events: none;
 }
 .hx-stage[data-stage='2'] .hx-glow {
-    background: radial-gradient(closest-side, rgb(255 210 122 / 0.7), rgb(255 120 40 / 0.25) 55%, transparent 75%);
+    background: radial-gradient(
+        closest-side,
+        rgb(255 210 122 / 0.7),
+        rgb(255 120 40 / 0.25) 55%,
+        transparent 75%
+    );
 }
 .hx-hit:focus-visible {
     outline: 2px dashed var(--seam);
@@ -32,7 +43,12 @@
     position: absolute;
     inset: -20%;
     border-radius: 50%;
-    background: radial-gradient(closest-side, rgb(255 244 210 / 0.95), rgb(255 190 90 / 0.5) 40%, transparent 70%);
+    background: radial-gradient(
+        closest-side,
+        rgb(255 244 210 / 0.95),
+        rgb(255 190 90 / 0.5) 40%,
+        transparent 70%
+    );
     opacity: 0;
     pointer-events: none;
 }
@@ -120,7 +136,8 @@
     background: #ffb25e;
     box-shadow: 0 0 6px 1px rgb(255 140 58 / 0.8);
     opacity: 0;
-    animation: hx-ember calc(7s + var(--i) * 0.37s) linear calc(var(--i) * -0.83s) infinite;
+    animation: hx-ember calc(7s + var(--i) * 0.37s) linear
+        calc(var(--i) * -0.83s) infinite;
 }
 
 /* Crust bar and the age being struck */
@@ -420,8 +437,19 @@
 .ev-shade {
     z-index: -1;
     background:
-        linear-gradient(90deg, rgb(12 9 7 / 0.88) 0%, rgb(12 9 7 / 0.55) 38%, transparent 70%),
-        linear-gradient(180deg, rgb(12 9 7 / 0.85) 0%, transparent 26%, transparent 58%, rgb(12 9 7 / 0.92) 100%);
+        linear-gradient(
+            90deg,
+            rgb(12 9 7 / 0.88) 0%,
+            rgb(12 9 7 / 0.55) 38%,
+            transparent 70%
+        ),
+        linear-gradient(
+            180deg,
+            rgb(12 9 7 / 0.85) 0%,
+            transparent 26%,
+            transparent 58%,
+            rgb(12 9 7 / 0.92) 100%
+        );
 }
 .ev-frame {
     display: flex;
@@ -472,7 +500,12 @@
     font-weight: 700;
     line-height: 0.8;
     color: transparent;
-    background: linear-gradient(180deg, #fff4dc, var(--c, #ffd27a) 60%, #8a4a1e);
+    background: linear-gradient(
+        180deg,
+        #fff4dc,
+        var(--c, #ffd27a) 60%,
+        #8a4a1e
+    );
     -webkit-background-clip: text;
     background-clip: text;
     filter: drop-shadow(0 0.04em 0.12em rgb(0 0 0 / 0.6));
@@ -633,7 +666,13 @@
         font-size: 0.95rem;
     }
     .ev-shade {
-        background: linear-gradient(180deg, rgb(12 9 7 / 0.9) 0%, rgb(12 9 7 / 0.35) 30%, rgb(12 9 7 / 0.55) 52%, rgb(12 9 7 / 0.95) 80%);
+        background: linear-gradient(
+            180deg,
+            rgb(12 9 7 / 0.9) 0%,
+            rgb(12 9 7 / 0.35) 30%,
+            rgb(12 9 7 / 0.55) 52%,
+            rgb(12 9 7 / 0.95) 80%
+        );
     }
 }
 @keyframes ev-in {

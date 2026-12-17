@@ -51,11 +51,17 @@ function awayTwoHours(email: string): void {
         `,
     );
     // php from Herd is a .bat on Windows: run it through the shell
-    const changed = execSync(`php "${script}" "${database}" "${email}"`, { encoding: 'utf8' });
+    const changed = execSync(`php "${script}" "${database}" "${email}"`, {
+        encoding: 'utf8',
+    });
     expect(changed.trim()).toBe('1');
 }
 
-async function register(page: Page, email: string, password: string): Promise<void> {
+async function register(
+    page: Page,
+    email: string,
+    password: string,
+): Promise<void> {
     await page.goto('/register');
     await page.getByLabel('Email address').fill(email);
     await page.getByLabel('Password', { exact: true }).fill(password);
@@ -82,24 +88,41 @@ async function buyPebble(page: Page): Promise<void> {
     await page.getByTestId('pay-button').click();
     await expect(page).toHaveURL(/\/payment\/demo\//);
     await page.getByTestId('demo-pay').click();
-    await expect(page.getByTestId('payment-status')).toHaveText('Payment successful');
+    await expect(page.getByTestId('payment-status')).toHaveText(
+        'Payment successful',
+    );
 }
 
 async function serverState(page: Page): Promise<SyncState> {
-    return page.evaluate(() => JSON.parse(JSON.stringify(window.__epoch!.controller.server)) as never);
+    return page.evaluate(
+        () =>
+            JSON.parse(
+                JSON.stringify(window.__epoch!.controller.server),
+            ) as never,
+    );
 }
 
 test.beforeEach(async ({ context, baseURL }) => {
     await context.addCookies([
         {
             name: 'cookie_consent',
-            value: encodeURIComponent(JSON.stringify({ necessary: true, preferences: false, analytics: false, v: 1, at: '' })),
+            value: encodeURIComponent(
+                JSON.stringify({
+                    necessary: true,
+                    preferences: false,
+                    analytics: false,
+                    v: 1,
+                    at: '',
+                }),
+            ),
             url: baseURL!,
         },
     ]);
 });
 
-test('new account: pack, strikes, Workshop, offline work, Age 1 -> 2, mission and achievement', async ({ page }) => {
+test('new account: pack, strikes, Workshop, offline work, Age 1 -> 2, mission and achievement', async ({
+    page,
+}) => {
     test.setTimeout(5 * 60_000);
     const errors = collectErrors(page);
     const email = `mara${Date.now()}@example.com`;
@@ -113,12 +136,18 @@ test('new account: pack, strikes, Workshop, offline work, Age 1 -> 2, mission an
     expect(await page.evaluate(() => window.__epoch!.age())).toBe(1);
     const stone = page.getByTestId('stone');
     for (let i = 0; i < 25; i++) {
-        await stone.click({ position: { x: 60 + (i % 5) * 12, y: 120 + (i % 4) * 20 } });
+        await stone.click({
+            position: { x: 60 + (i % 5) * 12, y: 120 + (i % 4) * 20 },
+        });
     }
-    await expect.poll(() => page.evaluate(() => window.__epoch!.strikes())).toBeGreaterThanOrEqual(10);
+    await expect
+        .poll(() => page.evaluate(() => window.__epoch!.strikes()))
+        .toBeGreaterThanOrEqual(10);
     await expect(page.getByTestId('hire-0')).toBeEnabled();
     await page.getByTestId('hire-0').click();
-    await expect.poll(() => page.evaluate(() => window.__epoch!.engine.s.workers[0])).toBeGreaterThanOrEqual(1);
+    await expect
+        .poll(() => page.evaluate(() => window.__epoch!.engine.s.workers[0]))
+        .toBeGreaterThanOrEqual(1);
 
     // spend Flint: Hardened Grip level 1 (the purchase first syncs what was played)
     const before = await serverState(page);
@@ -126,7 +155,9 @@ test('new account: pack, strikes, Workshop, offline work, Age 1 -> 2, mission an
     await page.getByTestId('tab-workshop').click();
     await page.getByTestId('buy-grip').click();
     await expect.poll(async () => (await serverState(page)).balance).toBe(350);
-    expect((await serverState(page)).items.find((x) => x.key === 'grip')?.level).toBe(1);
+    expect(
+        (await serverState(page)).items.find((x) => x.key === 'grip')?.level,
+    ).toBe(1);
 
     // offline work: away for two hours, the server counts it on the next visit
     await page.goto('/');
@@ -140,17 +171,24 @@ test('new account: pack, strikes, Workshop, offline work, Age 1 -> 2, mission an
     // Age 1 -> 2 at ×200 with the test bot; the break answer is the server state of the new age
     const breaks: SyncAnswer[] = [];
     page.on('response', async (response: Response) => {
-        if (!response.url().includes('/api/game/sync') || !(response.request().postData() ?? '').includes('"era_break":true')) {
+        if (
+            !response.url().includes('/api/game/sync') ||
+            !(response.request().postData() ?? '').includes('"era_break":true')
+        ) {
             return;
         }
-        const body = (await response.json().catch(() => null)) as SyncAnswer | null;
+        const body = (await response
+            .json()
+            .catch(() => null)) as SyncAnswer | null;
         if (body) {
             breaks.push(body);
         }
     });
     await page.goto('/play?timescale=200&bot=1');
     await page.waitForFunction(() => window.__epoch !== undefined);
-    await expect.poll(() => breaks.length, { timeout: 60_000 }).toBeGreaterThanOrEqual(1);
+    await expect
+        .poll(() => breaks.length, { timeout: 60_000 })
+        .toBeGreaterThanOrEqual(1);
 
     const first = breaks[0];
     expect(first.ok).toBe(true);
@@ -161,14 +199,25 @@ test('new account: pack, strikes, Workshop, offline work, Age 1 -> 2, mission an
     expect(first.state.snapshot.workers.every((n) => n === 0)).toBe(true);
     expect(first.state.items.find((x) => x.key === 'grip')?.level).toBe(1);
     expect(first.break!.flint).toBeGreaterThan(0);
-    expect(first.state.balance).toBeGreaterThanOrEqual(350 + first.break!.flint);
+    expect(first.state.balance).toBeGreaterThanOrEqual(
+        350 + first.break!.flint,
+    );
 
     // five ages broken: career mission "Break Age 5" and the Bronze rank of Age Breaker
-    await page.waitForFunction(() => (window.__epoch?.age() ?? 0) >= 6, null, { timeout: 3 * 60_000, polling: 500 });
+    await page.waitForFunction(() => (window.__epoch?.age() ?? 0) >= 6, null, {
+        timeout: 3 * 60_000,
+        polling: 500,
+    });
     await page.goto('/missions');
-    await expect(page.locator('[data-test="mission"][data-done="true"]').filter({ hasText: 'Break Age 5' })).toHaveCount(1);
+    await expect(
+        page
+            .locator('[data-test="mission"][data-done="true"]')
+            .filter({ hasText: 'Break Age 5' }),
+    ).toHaveCount(1);
     await page.goto('/achievements');
-    await expect(page.locator('[data-test="achievement"][data-key="age_breaker"]')).toHaveAttribute('data-rank', /bronze|silver|gold|diamond/);
+    await expect(
+        page.locator('[data-test="achievement"][data-key="age_breaker"]'),
+    ).toHaveAttribute('data-rank', /bronze|silver|gold|diamond/);
 
     // earned Flint is not a purchase: one invoice only
     await page.goto('/account/payments');

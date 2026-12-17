@@ -51,7 +51,13 @@ export class StoneFx {
     }
 
     /** A strike at (x, y) in CSS pixels of the scene. */
-    burst(x: number, y: number, count: number, spark: string, accent: string): void {
+    burst(
+        x: number,
+        y: number,
+        count: number,
+        spark: string,
+        accent: string,
+    ): void {
         for (let k = 0; k < count; k++) {
             if (this.chips.length >= MAX_CHIPS) {
                 this.chips.shift();
@@ -69,16 +75,35 @@ export class StoneFx {
                 size: ember ? 2 + Math.random() * 2 : 3 + Math.random() * 5,
                 spin: (Math.random() - 0.5) * 12,
                 angle: Math.random() * Math.PI,
-                color: ember ? (k % 2 ? spark : accent) : STONE[k % STONE.length],
+                color: ember
+                    ? k % 2
+                        ? spark
+                        : accent
+                    : STONE[k % STONE.length],
             });
         }
     }
 
-    label(x: number, y: number, text: string, color: string, big = false): void {
+    label(
+        x: number,
+        y: number,
+        text: string,
+        color: string,
+        big = false,
+    ): void {
         if (this.labels.length >= MAX_LABELS) {
             this.labels.shift();
         }
-        this.labels.push({ x: x + (Math.random() - 0.5) * 30, y, vy: -70 - Math.random() * 30, life: 0, max: big ? 1.3 : 0.9, text, color, big });
+        this.labels.push({
+            x: x + (Math.random() - 0.5) * 30,
+            y,
+            vy: -70 - Math.random() * 30,
+            life: 0,
+            max: big ? 1.3 : 0.9,
+            text,
+            color,
+            big,
+        });
     }
 
     clear(): void {

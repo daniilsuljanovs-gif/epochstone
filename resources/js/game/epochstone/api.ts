@@ -3,7 +3,12 @@
  * All calls go through one queue, so only one request is in flight at a time.
  */
 import type { Pending } from './engine';
-import type { BoardResponse, EquipSlot, GameState, SyncResponse } from './types';
+import type {
+    BoardResponse,
+    EquipSlot,
+    GameState,
+    SyncResponse,
+} from './types';
 
 export class ApiError extends Error {
     constructor(
@@ -20,12 +25,22 @@ function xsrfToken(): string {
     return match ? decodeURIComponent(match[1]) : '';
 }
 
-async function request<T>(method: 'GET' | 'POST', url: string, body?: unknown, keepalive = false): Promise<T> {
+async function request<T>(
+    method: 'GET' | 'POST',
+    url: string,
+    body?: unknown,
+    keepalive = false,
+): Promise<T> {
     const headers: Record<string, string> = {
         Accept: 'application/json',
         'X-Requested-With': 'XMLHttpRequest',
     };
-    const init: RequestInit = { method, credentials: 'same-origin', headers, keepalive };
+    const init: RequestInit = {
+        method,
+        credentials: 'same-origin',
+        headers,
+        keepalive,
+    };
     if (method === 'POST') {
         headers['Content-Type'] = 'application/json';
         headers['X-XSRF-TOKEN'] = xsrfToken();
@@ -41,9 +56,15 @@ async function request<T>(method: 'GET' | 'POST', url: string, body?: unknown, k
 
     const data = (await response.json().catch(() => null)) as unknown;
     if (!response.ok) {
-        const payload = (data ?? {}) as { message?: string; errors?: Record<string, string[]> };
+        const payload = (data ?? {}) as {
+            message?: string;
+            errors?: Record<string, string[]>;
+        };
         const first = Object.values(payload.errors ?? {})[0]?.[0];
-        throw new ApiError(first ?? payload.message ?? `Request failed (${response.status}).`, response.status);
+        throw new ApiError(
+            first ?? payload.message ?? `Request failed (${response.status}).`,
+            response.status,
+        );
     }
 
     return data as T;
@@ -75,14 +96,37 @@ export interface SyncBody extends Pending {
 
 /** The test time scale travels with every call that returns a state (the server decides if it applies). */
 function q(scale: number | null): string {
-    return scale === null ? '' : `?timescale=${encodeURIComponent(String(scale))}`;
+    return scale === null
+        ? ''
+        : `?timescale=${encodeURIComponent(String(scale))}`;
 }
 
 export const gameApi = {
-    state: (scale: number | null = null) => queued(() => request<GameState>('GET', '/api/game/state' + q(scale))),
+    state: (scale: number | null = null) =>
+        queued(() => request<GameState>('GET', '/api/game/state' + q(scale))),
     /** The body is built inside the queue, right before sending, so no batch is taken twice. */
-    sync: (body: () => SyncBody, keepalive = false) => queued(() => request<SyncResponse>('POST', '/api/game/sync', body(), keepalive)),
-    purchase: (item: string, scale: number | null = null) => queued(() => request<GameState>('POST', '/api/game/purchase' + q(scale), { item })),
-    equip: (slot: EquipSlot, item: string, scale: number | null = null) => queued(() => request<GameState>('POST', '/api/game/equip' + q(scale), { slot, item })),
-    leaderboard: (period: 'week' | 'all') => queued(() => request<BoardResponse>('GET', `/api/game/leaderboard?period=${period}`)),
+    sync: (body: () => SyncBody, keepalive = false) =>
+        queued(() =>
+            request<SyncResponse>('POST', '/api/game/sync', body(), keepalive),
+        ),
+    purchase: (item: string, scale: number | null = null) =>
+        queued(() =>
+            request<GameState>('POST', '/api/game/purchase' + q(scale), {
+                item,
+            }),
+        ),
+    equip: (slot: EquipSlot, item: string, scale: number | null = null) =>
+        queued(() =>
+            request<GameState>('POST', '/api/game/equip' + q(scale), {
+                slot,
+                item,
+            }),
+        ),
+    leaderboard: (period: 'week' | 'all') =>
+        queued(() =>
+            request<BoardResponse>(
+                'GET',
+                `/api/game/leaderboard?period=${period}`,
+            ),
+        ),
 };

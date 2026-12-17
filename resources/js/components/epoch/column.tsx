@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import type { EpochContent, EpochData, ScrollBlock } from '@/components/epoch/types';
+import type {
+    EpochContent,
+    EpochData,
+    ScrollBlock,
+} from '@/components/epoch/types';
 
 /**
  * "Twenty ages" (task 16): the journey of the stone through time. A pinned screen whose
@@ -74,7 +78,10 @@ export default function Column({
         }
         const span = track.offsetHeight - window.innerHeight;
         const top = track.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({ top: top + span * ((i + 0.5) / count), behavior: 'smooth' });
+        window.scrollTo({
+            top: top + span * ((i + 0.5) / count),
+            behavior: 'smooth',
+        });
     };
 
     const head = (
@@ -87,15 +94,32 @@ export default function Column({
 
     if (still) {
         return (
-            <section id={block.id} className="ev ev-still" aria-labelledby="ages-title">
+            <section
+                id={block.id}
+                className="ev ev-still"
+                aria-labelledby="ages-title"
+            >
                 <div className="shell">
                     {head}
                     <ol className="ev-grid">
                         {ages.map((age) => (
-                            <li key={age.n} style={{ '--c': age.light } as CSSProperties}>
-                                {age.era && <img src={age.era} alt="" width={960} height={540} loading="lazy" decoding="async" />}
+                            <li
+                                key={age.n}
+                                style={{ '--c': age.light } as CSSProperties}
+                            >
+                                {age.era && (
+                                    <img
+                                        src={age.era}
+                                        alt=""
+                                        width={960}
+                                        height={540}
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                )}
                                 <p>
-                                    <b>{String(age.n).padStart(2, '0')}</b> {age.name}
+                                    <b>{String(age.n).padStart(2, '0')}</b>{' '}
+                                    {age.name}
                                 </p>
                                 <span>
                                     {text.tool}: {age.tool}
@@ -128,7 +152,11 @@ export default function Column({
                             <img
                                 key={a.n}
                                 src={a.era}
-                                srcSet={a.era_wide ? `${a.era} 960w, ${a.era_wide} 1920w` : undefined}
+                                srcSet={
+                                    a.era_wide
+                                        ? `${a.era} 960w, ${a.era_wide} 1920w`
+                                        : undefined
+                                }
                                 sizes="100vw"
                                 alt=""
                                 width={960}
@@ -157,7 +185,16 @@ export default function Column({
                             </p>
                             <h3>{age.name}</h3>
                             <p className="ev-tool">
-                                {age.tool_thumb && <img src={age.tool_thumb} alt="" width={256} height={256} loading="lazy" decoding="async" />}
+                                {age.tool_thumb && (
+                                    <img
+                                        src={age.tool_thumb}
+                                        alt=""
+                                        width={256}
+                                        height={256}
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                )}
                                 <span>
                                     <small>{text.tool}</small>
                                     {age.tool}
@@ -182,7 +219,9 @@ export default function Column({
                                         data-on={i === index ? '' : undefined}
                                         data-past={i < index ? '' : undefined}
                                         aria-label={`${text.age} ${a.n}: ${a.name}`}
-                                        aria-current={i === index ? 'step' : undefined}
+                                        aria-current={
+                                            i === index ? 'step' : undefined
+                                        }
                                     >
                                         <i />
                                         <span>{a.n}</span>

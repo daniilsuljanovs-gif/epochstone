@@ -151,7 +151,7 @@ return [
             'alt' => 'The stone of the Hollow, banded like a cut tree, a seam of light across it',
         ],
         'stages' => ['stone-crack-1', 'stone-crack-2', 'stone-heart'],
-        // "60 seconds in an age" block: a recording of the real game (tests/record-gameplay.mjs).
+        // "60 seconds in an age" block: a recording of the real game.
         'gameplay' => [
             'mp4' => '/video/gameplay.mp4',
             'webm' => '/video/gameplay.webm',

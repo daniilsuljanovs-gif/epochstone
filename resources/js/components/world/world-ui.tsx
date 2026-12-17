@@ -70,7 +70,11 @@ export function WorldIntro({
                     <img
                         src={backdrop.src}
                         srcSet={backdrop.srcSet}
-                        sizes={backdrop.srcSet ? '(max-width: 40rem) 50vw, 100vw' : undefined}
+                        sizes={
+                            backdrop.srcSet
+                                ? '(max-width: 40rem) 50vw, 100vw'
+                                : undefined
+                        }
                         alt=""
                         width={backdrop.width}
                         height={backdrop.height}
@@ -107,7 +111,7 @@ export function WorldIntro({
                     </ul>
                 </nav>
                 <h1
-                    className="mt-12 leading-[0.92] uppercase [overflow-wrap:anywhere] sm:mt-16"
+                    className="mt-12 leading-[0.92] [overflow-wrap:anywhere] uppercase sm:mt-16"
                     // The longest word sets the size, so "Achievements" stays one word on every width.
                     style={{
                         fontSize: `clamp(2.25rem, min(9.5vw, calc((min(100vw, 72rem) - 4rem) / ${longestWord(title) * 0.78})), 8.5rem)`,

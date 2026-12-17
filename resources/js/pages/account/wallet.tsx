@@ -19,10 +19,7 @@ export default function Wallet({
 
     return (
         <>
-            <PageHead
-                title={copy.title}
-                description={copy.meta_description}
-            />
+            <PageHead title={copy.title} description={copy.meta_description} />
             <p className="mb-4 text-muted-foreground">
                 {copy.balance_label}{' '}
                 <strong className="text-foreground">
@@ -37,8 +34,8 @@ export default function Wallet({
                 : {fillCopy(copy.purchased_text, { coin: site.coin.name })}{' '}
                 <strong className="text-foreground">{copy.earned_label}</strong>
                 : {copy.earned_text}{' '}
-                <strong className="text-foreground">{copy.spent_label}</strong>
-                : {copy.spent_text}
+                <strong className="text-foreground">{copy.spent_label}</strong>:{' '}
+                {copy.spent_text}
             </p>
             <TransactionsTable rows={transactions.data} />
             <Pagination page={transactions} />

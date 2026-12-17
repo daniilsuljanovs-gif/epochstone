@@ -69,7 +69,10 @@ export function PlateHead({
     children?: ReactNode;
 }) {
     return (
-        <header className={bare ? 'pl-head' : 'shell pl-head'} data-align={align}>
+        <header
+            className={bare ? 'pl-head' : 'pl-head shell'}
+            data-align={align}
+        >
             {italic && <p className="pl-eyebrow dig">{italic}</p>}
             <h2 id={id} className="pl-title dig">
                 {title}

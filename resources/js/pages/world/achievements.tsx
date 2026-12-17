@@ -53,10 +53,7 @@ export default function AchievementsPage({
 
     return (
         <>
-            <PageHead
-                title={copy.title}
-                description={copy.meta_description}
-            />
+            <PageHead title={copy.title} description={copy.meta_description} />
 
             <WorldIntro
                 title={copy.title}
@@ -109,7 +106,7 @@ export default function AchievementsPage({
                         >
                             <h2
                                 id={`group-${group}`}
-                                className="flex items-center gap-3 self-start text-4xl uppercase sm:text-5xl lg:sticky lg:text-[clamp(1.75rem,3.1vw,2.6rem)] lg:top-24 lg:col-span-3 lg:pt-8"
+                                className="flex items-center gap-3 self-start text-4xl uppercase sm:text-5xl lg:sticky lg:top-24 lg:col-span-3 lg:pt-8 lg:text-[clamp(1.75rem,3.1vw,2.6rem)]"
                             >
                                 <Icon
                                     className="size-7 shrink-0 text-brand"
@@ -170,11 +167,13 @@ function Badge({
                     loading="lazy"
                     className={cn(
                         'relative size-20 object-contain',
-                        locked && 'opacity-85 saturate-[0.35] brightness-125',
+                        locked && 'opacity-85 brightness-125 saturate-[0.35]',
                     )}
                     style={
                         metal
-                            ? { filter: `drop-shadow(0 0 12px color-mix(in srgb, ${metal} 66%, transparent))` }
+                            ? {
+                                  filter: `drop-shadow(0 0 12px color-mix(in srgb, ${metal} 66%, transparent))`,
+                              }
                             : undefined
                     }
                 />
@@ -365,13 +364,7 @@ function HonourImage({ honour, muted }: { honour: Honour; muted: boolean }) {
     );
 }
 
-function Honours({
-    honours,
-    copy,
-}: {
-    honours: Honour[];
-    copy: PageCopy;
-}) {
+function Honours({ honours, copy }: { honours: Honour[]; copy: PageCopy }) {
     if (honours.length === 0) {
         return null;
     }

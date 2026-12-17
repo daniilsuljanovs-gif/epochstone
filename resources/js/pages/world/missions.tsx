@@ -101,10 +101,7 @@ export default function MissionsPage({ missions }: { missions: Missions }) {
 
     return (
         <>
-            <PageHead
-                title={copy.title}
-                description={copy.meta_description}
-            />
+            <PageHead title={copy.title} description={copy.meta_description} />
 
             <WorldIntro
                 title={copy.title}

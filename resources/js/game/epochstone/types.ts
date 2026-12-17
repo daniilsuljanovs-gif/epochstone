@@ -103,7 +103,13 @@ export interface AchievementProgress {
 export interface Progress {
     missions: MissionProgress[];
     achievements: AchievementProgress[];
-    season: { name: string; gained: number; points: number; step: number; next_points: number | null } | null;
+    season: {
+        name: string;
+        gained: number;
+        points: number;
+        step: number;
+        next_points: number | null;
+    } | null;
 }
 
 export interface Notice {
