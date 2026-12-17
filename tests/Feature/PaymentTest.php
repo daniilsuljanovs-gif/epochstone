@@ -1,6 +1,7 @@
 <?php
 
 use App\Mail\PaymentConfirmationMail;
+use App\Mail\PaymentFailedMail;
 use App\Models\Consent;
 use App\Models\Invoice;
 use App\Models\Order;
@@ -166,4 +167,29 @@ test('wallet debit records a row and refuses a negative balance', function () {
 
     expect(fn () => $wallet->debit($user, 50, 'spend', 'Too much'))->toThrow(RuntimeException::class);
     expect($user->fresh()->balance)->toBe(40);
+});
+
+test('a declined payment sends one email to the customer', function () {
+    Mail::fake();
+    $user = User::factory()->create();
+    $order = checkout($user);
+
+    $url = URL::temporarySignedRoute('payment.demo.complete', now()->addHour(), ['order' => $order->id]);
+    $this->actingAs($user)->post($url, ['outcome' => 'decline']);
+    app(OrderService::class)->markFailed($order->fresh());
+
+    Mail::assertSent(PaymentFailedMail::class, 1);
+    Mail::assertSent(PaymentFailedMail::class, fn ($mail) => $mail->hasTo($order->customer['email']));
+    Mail::assertNotSent(PaymentConfirmationMail::class);
+});
+
+test('the payment failed email renders with the order and support address', function () {
+    $user = User::factory()->create();
+    $order = checkout($user);
+
+    $html = (new PaymentFailedMail($order))->render();
+
+    expect($html)->toContain($order->number())
+        ->and($html)->toContain(config('site.support.email'))
+        ->and($html)->toContain(config('site.company.name'));
 });

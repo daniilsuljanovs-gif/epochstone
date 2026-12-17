@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Mail\PaymentConfirmationMail;
+use App\Mail\PaymentFailedMail;
 use App\Models\Order;
 use App\Models\User;
 use App\Support\Site;
@@ -109,11 +110,18 @@ class OrderService
 
     public function markFailed(Order $order, string $status = Order::FAILED): Order
     {
-        Order::query()->whereKey($order->id)->where('status', Order::PENDING)->update([
+        $failedNow = Order::query()->whereKey($order->id)->where('status', Order::PENDING)->update([
             'status' => $status,
             'failed_at' => now(),
-        ]);
+        ]) > 0;
 
-        return $order->refresh();
+        $order->refresh();
+
+        // Tell the customer the payment did not go through (once; not for a cancelled checkout).
+        if ($failedNow && $status === Order::FAILED && ! $order->user->isClosed()) {
+            Mail::to($order->customer['email'])->send(new PaymentFailedMail($order));
+        }
+
+        return $order;
     }
 }
