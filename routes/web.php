@@ -35,11 +35,14 @@ Route::get('/', function (EpochService $epoch) {
     ]);
 })->name('home');
 
+// Every throttle has its own prefix (third value): without it Laravel counts all of them in one
+// counter per user, and the game's syncs use up the checkout limit (429 when buying).
+
 // Public pages
 Route::get('shop', [PageController::class, 'shop'])->middleware('guest.allowed:shop.guest_visible')->name('shop');
 Route::get('about', [PageController::class, 'about'])->name('about');
 Route::get('contact', [PageController::class, 'contact'])->name('contact');
-Route::post('contact', [PageController::class, 'sendContact'])->middleware('throttle:5,10')->name('contact.send');
+Route::post('contact', [PageController::class, 'sendContact'])->middleware('throttle:5,10,contact')->name('contact.send');
 Route::get('legal/{slug}', [PageController::class, 'legal'])
     ->whereIn('slug', array_keys(Site::legalPages()))
     ->name('legal');
@@ -58,7 +61,7 @@ Route::controller(WorldController::class)->group(function () {
 Route::get('play', [GameController::class, 'play'])->middleware('guest.allowed:game.guest_demo')->name('play');
 Route::get('api/game/leaderboard', [GameController::class, 'leaderboard'])->name('game.leaderboard');
 
-Route::middleware(['auth', 'throttle:240,1'])->prefix('api/game')->name('game.')->controller(GameController::class)->group(function () {
+Route::middleware(['auth', 'throttle:240,1,game'])->prefix('api/game')->name('game.')->controller(GameController::class)->group(function () {
     Route::get('state', 'state')->name('state');
     Route::post('purchase', 'purchase')->name('purchase');
     Route::post('equip', 'equip')->name('equip');
@@ -67,7 +70,7 @@ Route::middleware(['auth', 'throttle:240,1'])->prefix('api/game')->name('game.')
 
 // Registration steps (server-side check of each step)
 Route::post('register/step/{step}', RegisterStepController::class)
-    ->middleware(['guest', 'throttle:30,1'])
+    ->middleware(['guest', 'throttle:30,1,register'])
     ->whereNumber('step')
     ->name('register.step');
 
@@ -78,7 +81,7 @@ Route::post('payment/webhook/{driver}', [PaymentController::class, 'webhook'])
 
 Route::middleware('auth')->group(function () {
     Route::get('checkout', [CheckoutController::class, 'show'])->name('checkout');
-    Route::post('checkout', [CheckoutController::class, 'store'])->middleware('throttle:10,1')->name('checkout.store');
+    Route::post('checkout', [CheckoutController::class, 'store'])->middleware('throttle:10,1,checkout')->name('checkout.store');
 
     Route::get('payment/demo/{order}', [PaymentController::class, 'demoShow'])->middleware('signed')->name('payment.demo.show');
     Route::post('payment/demo/{order}', [PaymentController::class, 'demoComplete'])->middleware('signed')->name('payment.demo.complete');
@@ -89,7 +92,7 @@ Route::middleware('auth')->group(function () {
         Route::get('profile', 'profile')->name('profile');
         Route::patch('profile', 'updateProfile')->name('profile.update');
         Route::get('password', 'password')->name('password');
-        Route::put('password', 'updatePassword')->middleware('throttle:6,1')->name('password.update');
+        Route::put('password', 'updatePassword')->middleware('throttle:6,1,password')->name('password.update');
         Route::get('payments', 'payments')->name('payments');
         Route::get('wallet', 'wallet')->name('wallet');
         Route::get('invoices/{invoice}', 'invoice')->name('invoice');
