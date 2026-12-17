@@ -15,7 +15,7 @@ test('legal pages use values from the site config', function () {
     $forbidden = Site::forbiddenCountries();
 
     expect($html)->toContain(config('site.company.name'))
-        ->toContain(config('site.descriptor'))
+        ->not->toContain('Statement descriptor')
         ->not->toContain('lorem');
 
     if ($forbidden !== []) {
@@ -58,6 +58,12 @@ test('home pictures whose files are missing become null', function () {
         array_walk($value, $check);
     };
     $check($home);
+});
+
+test('the payment and delivery page names the card statement descriptor', function () {
+    $html = $this->get('/legal/delivery')->viewData('page')['props']['html'];
+
+    expect($html)->toContain(config('site.descriptor'));
 });
 
 test('site config is shared with every page', function () {

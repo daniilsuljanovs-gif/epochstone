@@ -72,9 +72,6 @@
 <p>Payments are processed by our payment provider on the provider's own hosted payment page. You enter your card details only on that page. Your card data does not reach the Site and is not stored on it.</p>
 <p>The payment provider is PCI DSS compliant and uses 3-D Secure where your bank requires it.</p>
 
-<h2>Statement descriptor</h2>
-<p>The charge appears on your card statement as <strong>{{ $descriptor }}</strong>.</p>
-
 <h2>Orders and consent</h2>
 <p>Before you pay, you must tick two checkboxes:</p>
 <ol>
