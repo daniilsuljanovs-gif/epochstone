@@ -31,16 +31,16 @@ return [
 
     // Seller. Must match the acquirer application letter for letter.
     'company' => [
-        'name' => 'COMPANY NAME',
-        'number' => 'COMPANY NUMBER',
-        'address' => 'COMPANY ADDRESS',
-        'country' => 'COMPANY COUNTRY',
+        'name' => 'CUR NOVA LTD',
+        'number' => '17240836',
+        'address' => 'Dept 6831, 196 High Road, Wood Green, London, N22 8HH',
+        'country' => 'United Kingdom',
         'vat' => null, // VAT number, null if the company has none
     ],
 
     // Support contacts. The email must be on the site domain.
     'support' => [
-        'email' => 'support@epochstone-game.com',
+        'email' => 'info@epochstone-game.com',
         'hours' => 'Monday to Friday, 09:00 to 18:00 (CET)',
         'reply_within' => '2 business days',
     ],
@@ -53,14 +53,14 @@ return [
 
     // Law and supervision. Fill in together with the company details.
     'legal' => [
-        'governing_law' => 'COMPANY JURISDICTION',
-        'courts' => 'the courts of COMPANY JURISDICTION',
-        'supervisory_authority' => 'SUPERVISORY AUTHORITY',
+        'governing_law' => 'England and Wales',
+        'courts' => 'the courts of England and Wales',
+        'supervisory_authority' => 'Information Commissioner\'s Office (ICO), United Kingdom',
         'min_age' => 18,
         // Data retention, shown in the Privacy Policy. Check with a lawyer.
         'retention' => [
             'account' => 'while the account is open and up to 30 days after it is closed',
-            'payments' => 'for the period required by accounting and tax law of COMPANY JURISDICTION',
+            'payments' => 'for the period required by accounting and tax law of England and Wales',
             'support' => 'up to 24 months after the request is resolved',
             'logs' => 'up to 90 days',
             'consents' => 'while the account is open and afterwards for as long as claims related to it can be brought',
@@ -193,7 +193,7 @@ return [
     ],
 
     // Text on the cardholder statement.
-    'descriptor' => 'COMPANY DESCRIPTOR',
+    'descriptor' => 'EPOCHSTONE-GAME.COM',
 
     // Payment driver: demo (test page, no real money) or the provider driver later.
     'payment' => [
