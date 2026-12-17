@@ -1,0 +1,978 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+/*
+ * Local fonts sized to the web fonts, so the swap to Inter (text), Cinzel (headings)
+ * and JetBrains Mono (figures in the account) does not reflow the page (CLS). Coefficients measured in
+ * Chromium (canvas text width and font bounding box, logs/14-work/measure-fallback.mjs).
+ */
+@font-face {
+    font-family: 'Inter fallback';
+    src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+    font-weight: 100 500;
+    size-adjust: 106.72%;
+    ascent-override: 90.89%;
+    descent-override: 22.49%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'Inter fallback';
+    src:
+        local('Arial Bold'), local('Arial-BoldMT'),
+        local('Liberation Sans Bold');
+    font-weight: 600 900;
+    size-adjust: 104.23%;
+    ascent-override: 93.07%;
+    descent-override: 23.03%;
+    line-gap-override: 0%;
+}
+
+/* Cinzel is wide capitals: Georgia scaled to its width (logs/16-work/measure-cinzel.mjs). */
+@font-face {
+    font-family: 'Cinzel fallback';
+    src: local('Georgia'), local('Times New Roman'), local('Liberation Serif');
+    font-weight: 100 900;
+    size-adjust: 118%;
+    ascent-override: 85%;
+    descent-override: 30%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'Mono fallback';
+    src: local('Consolas'), local('Courier New'), local('Liberation Mono');
+    font-weight: 100 900;
+    size-adjust: 109.13%;
+    ascent-override: 93.47%;
+    descent-override: 27.49%;
+    line-gap-override: 0%;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Inter', 'Inter fallback', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+    --font-display:
+        'Cinzel', 'Cinzel fallback', Georgia, ui-serif, serif;
+    --font-mono:
+        'JetBrains Mono', 'Mono fallback', ui-monospace, Consolas, monospace;
+
+    /*
+     * Site palette. Every colour of the pages comes from these tokens; a site overrides them
+     * in site.config.php 'theme' => ['colors' => ['brand' => '#...']] (printed into <head>
+     * by app.blade.php), so components never need a hex of their own.
+     *   canvas     page background          panel   raised surface (cards, menus)
+     *   deep       darkest section tone     edge    lines and borders
+     *   ink        main text                dim     secondary text
+     *   brand      the one accent           brand-ink  text on the accent
+     *   brand-soft light tint of the accent (highlights, glows)
+     *   brand-2    second colour (cool light, rails)   glow  third colour for atmospheres
+     */
+    /* Epochstone (task 16): warm charcoal, ember accent, seam gold (site.config.php). */
+    --color-canvas: #14100d;
+    --color-panel: #211913;
+    --color-deep: #0c0907;
+    --color-edge: #3d2d21;
+    --color-ink: #f6eadb;
+    --color-dim: #c4b19b;
+    --color-brand: #ff8c3a;
+    --color-brand-ink: #1d0b02;
+    --color-brand-soft: #ffd27a;
+    --color-brand-2: #e0703a;
+    --color-glow: #c4492f;
+    /* Dark tone tinted with the glow colour: background of the deeper home sections. */
+    --color-dusk: color-mix(in srgb, var(--color-deep) 94%, var(--color-glow));
+
+    /* Old token names, kept as aliases for the game UI (resources/js/game) and the legal
+       Blade templates until they move to the names above. Do not use in new code. */
+    --color-basalt: var(--color-canvas);
+    --color-basalt-raise: var(--color-panel);
+    --color-seam: var(--color-edge);
+    --color-cloud: var(--color-ink);
+    --color-haze: var(--color-dim);
+    --color-amber: var(--color-brand);
+    --color-amber-ink: var(--color-brand-ink);
+    --color-storm: var(--color-brand-2);
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.87 0 0);
+    --chart-1: oklch(0.646 0.222 41.116);
+    --chart-2: oklch(0.6 0.118 184.704);
+    --chart-3: oklch(0.398 0.07 227.392);
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.769 0.188 70.08);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.87 0 0);
+}
+
+.dark {
+    /* shadcn/ui roles, all taken from the palette tokens above */
+    --background: var(--color-canvas);
+    --foreground: var(--color-ink);
+    --card: var(--color-panel);
+    --card-foreground: var(--color-ink);
+    --popover: var(--color-panel);
+    --popover-foreground: var(--color-ink);
+    --primary: var(--color-brand);
+    --primary-foreground: var(--color-brand-ink);
+    --secondary: color-mix(in srgb, var(--color-panel) 80%, var(--color-edge));
+    --secondary-foreground: var(--color-ink);
+    --muted: color-mix(in srgb, var(--color-panel) 85%, var(--color-edge));
+    --muted-foreground: var(--color-dim);
+    --accent: color-mix(in srgb, var(--color-panel) 80%, var(--color-edge));
+    --accent-foreground: var(--color-ink);
+    --destructive: #b91c1c;
+    --destructive-foreground: #f87171;
+    --border: var(--color-edge);
+    --input: color-mix(in srgb, var(--color-edge) 85%, var(--color-ink));
+    --ring: var(--color-brand);
+    --chart-1: var(--color-brand);
+    --chart-2: var(--color-brand-2);
+    --chart-3: #34d399;
+    --chart-4: var(--color-glow);
+    --chart-5: #f472b6;
+    --radius: 0.5rem;
+    --sidebar: var(--color-panel);
+    --sidebar-foreground: var(--color-ink);
+    --sidebar-primary: var(--color-brand);
+    --sidebar-primary-foreground: var(--color-brand-ink);
+    --sidebar-accent: color-mix(in srgb, var(--color-panel) 80%, var(--color-edge));
+    --sidebar-accent-foreground: var(--color-ink);
+    --sidebar-border: var(--color-edge);
+    --sidebar-ring: var(--color-brand);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    html {
+        color-scheme: dark;
+        scroll-padding-top: calc(var(--bar) + 1rem);
+    }
+
+    /* Wide monitors: everything in rem grows with the screen from 1600 px up, so a 2560 px
+       screen is as full as a 1440 px one (containers about 1400-1600 px, text and cards in
+       step). Capped so ultra-wide screens do not get giant type. Phones and 1366 unchanged. */
+    @media (min-width: 1600px) {
+        html {
+            font-size: clamp(100%, 1vw, 137.5%);
+        }
+    }
+
+    body {
+        @apply bg-background text-[1.0625rem] leading-relaxed text-foreground;
+    }
+
+    h1,
+    h2,
+    h3 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        line-height: 1.12;
+    }
+
+    /* Cinzel has no italic: an <em> in a heading is the second line in seam gold. */
+    h1 em,
+    h2 em,
+    h3 em {
+        font-style: normal;
+    }
+
+    ::selection {
+        @apply bg-brand text-brand-ink;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-brand);
+        outline-offset: 2px;
+    }
+}
+
+/*
+ * Frame of the site (layouts/site-layout.tsx, task 16): one top header on every page (--bar).
+ * On the home page it floats over the hero and turns solid once the page scrolls.
+ */
+:root {
+    --bar: 4rem;
+}
+
+/*
+ * First screen of the home page (task 16): dusk sky, dark hills, the name carved across the
+ * top, the stone in the middle that the visitor strikes. Sky, name and stone are painted from
+ * the server HTML (partials/hero-boot.blade.php) before the app, then moved into the hero of
+ * components/epoch/hero.tsx; the geometry lives here so both look the same.
+ * Phones and tablets: name, stone, crust bar and the call in one column (normal flow).
+ * From 1024 px: name on top, stone in the middle, the call on the left, the bar on the right.
+ */
+.hx-boot {
+    position: absolute;
+    inset: 0 0 auto;
+}
+.hx-stage {
+    --mx: 0;
+    --my: 0;
+    --seam: #ffd27a;
+    --ember: #ff8c3a;
+    position: relative;
+    display: flex;
+    min-height: 100svh;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    padding: calc(var(--bar) + 2.4rem) 1rem 2.5rem;
+    background: #1c1220;
+    color: #f6eadb;
+    isolation: isolate;
+}
+.hx-sky,
+.hx-sky img {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+}
+.hx-hills {
+    position: absolute;
+    left: -3%;
+    right: -3%;
+    bottom: -4%;
+    z-index: -2;
+    width: 106%;
+    max-width: none;
+    height: auto;
+    min-height: 30%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 9%);
+    object-fit: cover;
+    object-position: 50% 0;
+    filter: brightness(0.62) sepia(0.5) saturate(1.5) hue-rotate(-14deg) contrast(1.05);
+    transform: translate3d(calc(var(--mx) * -14px), calc(var(--my) * -6px), 0);
+    animation: hx-in 1.2s ease both;
+}
+.hx-dusk {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(42rem 26rem at 50% 62%, rgb(255 140 58 / 0.2), transparent 70%),
+        linear-gradient(180deg, rgb(20 16 13 / 0.55) 0%, transparent 22%, transparent 55%, rgb(20 16 13 / 0.7) 84%, #14100d 100%);
+}
+.hx-eyebrow {
+    margin: 0 0 0.6rem;
+    /* Cinzel (already loaded for the name), so the first screen needs no other font file */
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--seam);
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.6);
+}
+.hx-word {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 12.2vw, 8rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #ffe6b8;
+    background: linear-gradient(180deg, #fff4dc 0%, #ffd27a 46%, #ff8c3a 50%, #ffd27a 54%, #c98a4e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+/* the carved shadow only once the app runs: a filter on big text is slow to paint on weak GPUs */
+.hx[data-live] .hx-word {
+    filter: drop-shadow(0 0.06em 0.02em rgb(40 18 6 / 0.85));
+}
+.hx-stone {
+    position: relative;
+    width: min(74vw, 46svh);
+    aspect-ratio: 1;
+    margin-top: 0.75rem;
+    flex: none;
+}
+/* the struck area and the body of the stone (a span in the server HTML, a button in the app) */
+.hx-hit {
+    position: absolute;
+    inset: 6% 12% 4%;
+    display: block;
+    cursor: pointer;
+    border-radius: 42% 42% 30% 30%;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+.hx-body {
+    position: absolute;
+    inset: -6.4% -13.6% -4.2%;
+    display: block;
+    transform: translate3d(calc(var(--mx) * 10px), calc(var(--my) * 6px), 0);
+}
+.hx-s0,
+.hx-s0 img,
+.hx-s1,
+.hx-s2 {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+.hx-stone::before {
+    content: '';
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    bottom: -2%;
+    height: 14%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(0 0 0 / 0.6), transparent);
+}
+.hx-s1,
+.hx-s2 {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+.hx-stage[data-stage='1'] .hx-s1,
+.hx-stage[data-stage='2'] .hx-s2,
+.hx-stage[data-stage='3'] .hx-s2 {
+    opacity: 1;
+}
+.hx-stage[data-stage='2'] .hx-s0,
+.hx-stage[data-stage='3'] .hx-s0 {
+    opacity: 0;
+}
+.hx-hud,
+.hx-copy {
+    width: 100%;
+    max-width: 26rem;
+}
+.hx-copy {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+@media (min-width: 64rem) {
+    .hx-stage {
+        display: block;
+        min-height: max(100svh, 40rem);
+        padding: 0;
+    }
+    .hx-eyebrow {
+        position: absolute;
+        top: calc(var(--bar) + 2.2svh);
+        left: 0;
+        right: 0;
+        text-align: center;
+    }
+    .hx-word {
+        position: absolute;
+        top: calc(var(--bar) + 2.2svh + 1.6rem);
+        left: 0;
+        right: 0;
+        font-size: clamp(4rem, 8.4vw, 9rem);
+    }
+    .hx-stone {
+        position: absolute;
+        left: 50%;
+        bottom: 2svh;
+        width: min(60svh, 40rem);
+        margin: 0;
+        translate: -50% 0;
+    }
+    .hx-hud,
+    .hx-copy {
+        position: absolute;
+        bottom: 15svh;
+        width: min(24rem, calc(50vw - min(30svh, 20rem) - 4rem));
+    }
+    .hx-copy {
+        left: max(2rem, calc(50vw - 42rem));
+        margin: 0;
+    }
+    .hx-copy,
+    .hx-copy p {
+        text-align: left;
+    }
+    .hx-hills {
+        bottom: -14%;
+    }
+    .hx-hud {
+        right: max(2rem, calc(50vw - 42rem));
+    }
+}
+
+/* Primary button (ui/button.tsx): molten ember lit from above, a thin seam of gold on top. */
+.btn-ember {
+    background:
+        linear-gradient(180deg, rgb(255 236 190 / 0.55), transparent 2px),
+        linear-gradient(180deg, #ffb25e 0%, #ff8c3a 52%, #e2621f 100%);
+    box-shadow:
+        0 0 0 1px rgb(120 40 6 / 0.55),
+        0 6px 22px -6px rgb(255 120 40 / 0.65);
+    transition:
+        filter 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+.btn-ember:hover {
+    filter: brightness(1.08);
+    box-shadow:
+        0 0 0 1px rgb(120 40 6 / 0.55),
+        0 8px 30px -6px rgb(255 140 58 / 0.85);
+}
+.btn-ember:active {
+    transform: translateY(1px);
+    filter: brightness(0.95);
+}
+.btn-ember:focus-visible {
+    box-shadow:
+        0 0 0 2px #14100d,
+        0 0 0 4px #ffd27a;
+}
+
+/* One content column for the home page: header, section heads, cards, FAQ and footer
+   share the same left and right edge at every width (rem grows from 1600 px, see html). */
+@utility shell {
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+
+    @media (min-width: 40rem) {
+        padding-inline: 2rem;
+    }
+}
+
+/* Chamfered rig plate: buttons, the demo frame and the package cards */
+@utility chamfer {
+    clip-path: polygon(
+        8px 0,
+        100% 0,
+        100% calc(100% - 8px),
+        calc(100% - 8px) 100%,
+        0 100%,
+        0 8px
+    );
+}
+
+@utility chamfer-lg {
+    clip-path: polygon(
+        22px 0,
+        100% 0,
+        100% calc(100% - 22px),
+        calc(100% - 22px) 100%,
+        0 100%,
+        0 22px
+    );
+}
+
+/* Sky of a first screen, also without any picture: gradients of the palette only */
+@utility scene-sky {
+    background:
+        radial-gradient(
+            60rem 28rem at 78% -10%,
+            color-mix(in srgb, var(--color-brand-2) 13%, transparent),
+            transparent 60%
+        ),
+        radial-gradient(
+            40rem 30rem at 10% 110%,
+            color-mix(in srgb, var(--color-brand) 10%, transparent),
+            transparent 60%
+        ),
+        linear-gradient(180deg, var(--color-deep) 0%, var(--color-canvas) 70%);
+}
+
+/* The hero intro (hero sprite, name reveal, underline) lives in home.css and hero-intro.ts */
+
+/* FAQ accordion on native <details> */
+details.faq > summary {
+    list-style: none;
+    cursor: pointer;
+}
+details.faq > summary::-webkit-details-marker {
+    display: none;
+}
+details.faq[open] .faq-chevron {
+    transform: rotate(180deg);
+}
+
+/* Legal texts rendered from Blade templates */
+.legal-content img {
+    @apply mb-8 aspect-video w-full border border-edge object-cover;
+}
+
+.legal-content h2 {
+    @apply mt-10 mb-3 text-2xl tracking-wide uppercase;
+}
+.legal-content h3 {
+    @apply mt-6 mb-2 text-xl;
+}
+.legal-content p {
+    @apply my-3 leading-relaxed text-muted-foreground;
+}
+.legal-content ul,
+.legal-content ol {
+    @apply my-3 ml-6 space-y-1 text-muted-foreground;
+}
+.legal-content ul {
+    @apply list-disc;
+}
+.legal-content ol {
+    @apply list-decimal;
+}
+.legal-content a {
+    @apply text-primary underline underline-offset-4;
+}
+.legal-content strong {
+    @apply text-foreground;
+}
+.legal-content table {
+    @apply my-4 w-full border-collapse text-sm;
+}
+.legal-content th,
+.legal-content td {
+    @apply border border-border px-2 py-2 text-left align-top sm:px-3;
+    overflow-wrap: anywhere;
+}
+.legal-content th {
+    @apply bg-card font-semibold;
+}
+
+/* About page (resources/views/legal/about.blade.php): two-column blocks with game art */
+.legal-content .about-page > * + * {
+    @apply mt-20;
+}
+.legal-content .about-page h2 {
+    @apply mt-0 text-4xl sm:text-5xl;
+}
+.legal-content .about-page p,
+.legal-content .about-page li {
+    @apply max-w-[65ch];
+}
+.legal-content .about-page figcaption {
+    @apply mt-3 text-sm text-dim;
+}
+.legal-content .about-lead img {
+    @apply mb-0;
+}
+.legal-content .about-block {
+    @apply grid items-center gap-10 lg:grid-cols-12 lg:gap-14;
+}
+.legal-content .about-block > .about-text {
+    @apply lg:col-span-7;
+}
+.legal-content .about-block > .about-figure {
+    @apply lg:col-span-5;
+}
+.legal-content .about-block-flip > .about-text {
+    @apply lg:order-2;
+}
+.legal-content .about-figure {
+    @apply border border-edge bg-panel/50 p-6;
+}
+.legal-content .about-figure img {
+    @apply mb-0 aspect-square border-0 object-contain;
+}
+.legal-content .about-figure ul {
+    @apply m-0 list-none space-y-0 p-0;
+}
+.legal-content .about-figure li {
+    @apply flex flex-col items-center text-center;
+}
+.legal-content .about-figure li span,
+.legal-content .about-lineup-hero span {
+    @apply mt-1 font-display text-lg leading-tight font-extrabold tracking-wide text-ink uppercase;
+}
+.legal-content .about-figure li small {
+    @apply text-xs text-dim;
+}
+.legal-content .about-lineup-hero {
+    @apply flex flex-col items-center border-b border-edge pb-5;
+}
+.legal-content .about-lineup-hero img {
+    @apply size-36 drop-shadow-[0_0_24px_color-mix(in_srgb,var(--color-brand)_35%,transparent)];
+}
+.legal-content .about-lineup-rivals {
+    @apply grid grid-cols-4 gap-2 pt-5;
+}
+.legal-content .about-lineup-rivals img {
+    @apply size-16;
+}
+.legal-content .about-roster {
+    @apply grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3;
+}
+.legal-content .about-roster img {
+    @apply size-20;
+}
+.legal-content .about-coin {
+    @apply flex flex-col items-center text-center;
+}
+.legal-content .about-coin img {
+    @apply size-28;
+}
+.legal-content .about-steps {
+    @apply ml-0 list-none space-y-5 p-0;
+    counter-reset: about-step;
+}
+.legal-content .about-steps > li {
+    @apply relative pl-12;
+    counter-increment: about-step;
+}
+.legal-content .about-steps > li::before {
+    @apply absolute top-0 left-0 font-display text-4xl leading-none font-black text-brand;
+    content: counter(about-step);
+}
+.legal-content .about-ledger {
+    @apply ml-0 list-none divide-y divide-edge border-y border-edge p-0;
+}
+.legal-content .about-ledger > li {
+    @apply m-0 flex max-w-none items-center gap-4 py-3;
+}
+.legal-content .about-ledger img {
+    @apply m-0 size-12 shrink-0 border-0 object-contain;
+    aspect-ratio: 1;
+}
+.legal-content .about-ledger-name {
+    @apply min-w-0 flex-1;
+}
+.legal-content .about-ledger-name strong {
+    @apply block;
+}
+.legal-content .about-ledger-price {
+    @apply shrink-0 text-right font-semibold whitespace-nowrap text-ink tabular-nums;
+}
+.legal-content .about-columns {
+    @apply mt-8 grid gap-8 md:grid-cols-2;
+}
+.legal-content .about-columns h3 {
+    @apply mt-0 text-2xl tracking-wide uppercase;
+}
+.legal-content .about-plans {
+    @apply ml-0 list-none space-y-0 divide-y divide-edge border-y border-edge p-0;
+}
+.legal-content .about-plans > li {
+    @apply max-w-none py-4 pl-5;
+    background: linear-gradient(var(--color-brand), var(--color-brand)) 0
+        1.8rem / 0.5rem 2px no-repeat;
+}
+.legal-content .about-plans strong {
+    @apply mr-1;
+}
+
+/* Lore page: big drop cap in the display face, three lines tall */
+.drop-cap::first-letter {
+    float: left;
+    margin: 0.06em 0.12em 0 -0.02em;
+    font-family: var(--font-display);
+    font-size: 4.6em;
+    font-weight: 900;
+    line-height: 0.8;
+    color: var(--color-brand);
+}
+
+/* Roman numeral in the lore margin: outlined, quiet */
+.lore-numeral {
+    -webkit-text-stroke: 1.5px var(--color-edge);
+    color: transparent;
+}
+
+/* ---------- Task 14: mono labels, the rail, the top bar, the colophon ---------- */
+
+.mono {
+    font-family: var(--font-mono);
+}
+
+/* Footer as the colophon at the end of a book. */
+.colophon {
+    background: var(--color-deep);
+    color: var(--color-ink);
+    border-top: 1px solid var(--color-edge);
+}
+.colophon-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-block: 4rem 3rem;
+    text-align: center;
+}
+.colophon-mark {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1;
+}
+.colophon-note {
+    margin-top: 1rem;
+    max-width: 52ch;
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: var(--color-dim);
+}
+.colophon-rule {
+    display: block;
+    width: 4rem;
+    height: 1px;
+    margin-block: 2rem;
+    background: var(--color-brand);
+}
+.colophon-lists {
+    display: grid;
+    width: 100%;
+    max-width: 56rem;
+    gap: 2rem;
+    font-size: 0.9rem;
+}
+@media (min-width: 48rem) {
+    .colophon-lists {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+.colophon-lists h3 {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-brand-soft);
+}
+.colophon-lists ul {
+    margin-top: 0.75rem;
+    display: grid;
+    gap: 0.35rem;
+    color: var(--color-dim);
+}
+.colophon-lists a:hover,
+.colophon-lists button:hover {
+    color: var(--color-ink);
+}
+.colophon-company {
+    font-size: 0.75rem;
+    font-style: normal;
+    line-height: 1.7;
+    letter-spacing: 0.04em;
+    color: var(--color-dim);
+}
+.colophon-company strong {
+    font-weight: 500;
+    color: var(--color-ink);
+}
+.colophon-cards {
+    margin-top: 1.5rem;
+    justify-content: center;
+}
+.colophon-legal {
+    margin-top: 1.5rem;
+    max-width: 60ch;
+    font-size: 0.8rem;
+    color: var(--color-dim);
+}
+.colophon-line {
+    margin-top: 1.25rem;
+    font-family: var(--font-display);
+    font-style: normal;
+    font-size: 0.9rem;
+    color: var(--color-dim);
+}
+
+/* /play while the game code loads (pages/play.tsx GameLoader, task 16) */
+.gl {
+    display: grid;
+    height: calc(100svh - 3.5rem);
+    grid-template-columns: 1fr;
+    overflow: hidden;
+    background: radial-gradient(60% 50% at 50% 45%, rgb(255 140 58 / 0.12), transparent 70%), var(--color-canvas);
+}
+@media (min-width: 48rem) {
+    .gl {
+        height: min(58rem, calc(100svh - 6rem));
+        grid-template-columns: 16rem 1fr 20rem;
+    }
+}
+.gl-side {
+    display: none;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    align-content: start;
+}
+@media (min-width: 48rem) {
+    .gl-side {
+        display: grid;
+    }
+}
+.gl-side i {
+    height: 3.5rem;
+    border-radius: 0.5rem;
+    background: linear-gradient(90deg, rgb(255 255 255 / 0.04), rgb(255 210 122 / 0.09), rgb(255 255 255 / 0.04));
+    background-size: 200% 100%;
+    animation: gl-shine 1.6s linear infinite;
+}
+.gl-mid {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1rem;
+}
+.gl-stone {
+    position: relative;
+    width: min(14rem, 50vw);
+    aspect-ratio: 1;
+    filter: drop-shadow(0 1.2rem 1rem rgb(0 0 0 / 0.5));
+}
+.gl-stone img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.gl-crack {
+    animation: gl-seam 1.8s ease-in-out infinite;
+}
+.gl-label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #ffe6b8;
+}
+.gl-bar {
+    position: relative;
+    width: 12rem;
+    height: 0.35rem;
+    overflow: hidden;
+    border-radius: 99px;
+    background: rgb(255 255 255 / 0.08);
+}
+.gl-bar b {
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #e2621f, #ff8c3a, #ffd27a);
+    box-shadow: 0 0 10px rgb(255 140 58 / 0.7);
+    animation: gl-run 1.2s ease-in-out infinite;
+}
+@keyframes gl-shine {
+    to {
+        background-position: -200% 0;
+    }
+}
+@keyframes gl-seam {
+    0%,
+    100% {
+        opacity: 0.15;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+@keyframes gl-run {
+    from {
+        translate: -100% 0;
+    }
+    to {
+        translate: 250% 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .gl-side i,
+    .gl-crack,
+    .gl-bar b {
+        animation: none;
+    }
+    .gl-crack {
+        opacity: 0.6;
+    }
+}

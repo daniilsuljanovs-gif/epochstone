@@ -1,0 +1,681 @@
+/*
+ * Epochstone home page (task 16, "ember dusk"): the stone through the ages. Warm charcoal,
+ * the glowing seam of the stone as the one recurring line, the paintings of the ages large.
+ * The geometry of the first screen (sky, name, stone) is in app.css (.hx-*), painted before
+ * the app; everything that only the app draws is here.
+ */
+
+/* ---------- First screen: the stone the visitor strikes ---------- */
+
+.hx-glow {
+    position: absolute;
+    inset: 8% 4% 2%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(255 190 100 / 0.42), rgb(255 120 40 / 0.16) 50%, rgb(255 120 40 / 0.05) 72%, transparent);
+    animation: hx-breathe 4.5s ease-in-out infinite;
+    pointer-events: none;
+}
+.hx-stage[data-stage='2'] .hx-glow {
+    background: radial-gradient(closest-side, rgb(255 210 122 / 0.7), rgb(255 120 40 / 0.25) 55%, transparent 75%);
+}
+.hx-hit:focus-visible {
+    outline: 2px dashed var(--seam);
+    outline-offset: 6px;
+}
+.hx-body[data-shake] {
+    animation: hx-shake 0.22s ease-out;
+}
+.hx-stone[data-broken] .hx-body {
+    animation: hx-break 2.6s ease both;
+}
+.hx-flash {
+    position: absolute;
+    inset: -20%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(255 244 210 / 0.95), rgb(255 190 90 / 0.5) 40%, transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+}
+.hx-stone[data-broken] .hx-flash {
+    animation: hx-flash 1.4s ease-out;
+}
+
+/* Until the first strike: rings from the middle of the stone say it can be struck. */
+.hx-ring {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    width: 4.5rem;
+    height: 4.5rem;
+    translate: -50% -50%;
+    border: 2px solid rgb(255 210 122 / 0.85);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: hx-ring 1.8s ease-out infinite;
+}
+.hx-ring + .hx-ring {
+    animation-delay: 0.9s;
+}
+@keyframes hx-ring {
+    from {
+        opacity: 0.9;
+        transform: scale(0.4);
+    }
+    to {
+        opacity: 0;
+        transform: scale(2.2);
+    }
+}
+
+/* Numbers and sparks of a strike */
+.hx-pops {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.hx-pop {
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+    font-weight: 700;
+    color: #fff1d0;
+    text-shadow:
+        0 2px 0 #7a3006,
+        0 0 12px rgb(255 140 58 / 0.9);
+    white-space: nowrap;
+    translate: -50% -50%;
+    animation: hx-pop 1s ease-out forwards;
+}
+.hx-pop[data-big] {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: #ffe08a;
+}
+.hx-pop i {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ffd27a;
+    box-shadow: 0 0 8px #ff8c3a;
+    animation: hx-spark 0.6s ease-out forwards;
+}
+
+/* Embers rising from the bottom of the screen */
+.hx-embers {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+.hx-embers i {
+    position: absolute;
+    bottom: -2%;
+    left: calc(6% + var(--i) * 6.6%);
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #ffb25e;
+    box-shadow: 0 0 6px 1px rgb(255 140 58 / 0.8);
+    opacity: 0;
+    animation: hx-ember calc(7s + var(--i) * 0.37s) linear calc(var(--i) * -0.83s) infinite;
+}
+
+/* Crust bar and the age being struck */
+.hx-hud {
+    margin-top: 0.5rem;
+    padding: 0.9rem 1rem 0.95rem;
+    border: 1px solid rgb(255 210 122 / 0.22);
+    border-radius: 0.75rem;
+    background: rgb(20 16 13 / 0.8);
+    box-shadow: 0 18px 40px -20px rgb(0 0 0 / 0.8);
+    text-align: left;
+}
+.hx-hud-age {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.hx-hud-age img {
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: none;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.6));
+}
+.hx-hud-age p {
+    display: grid;
+    line-height: 1.2;
+}
+.hx-hud-age span {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-dim);
+}
+.hx-hud-age strong {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: #ffe6b8;
+}
+.hx-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-dim);
+    font-variant-numeric: tabular-nums;
+}
+.hx-bar i {
+    position: relative;
+    height: 0.6rem;
+    flex: 1;
+    overflow: hidden;
+    border-radius: 99px;
+    background: rgb(255 255 255 / 0.08);
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.6);
+}
+.hx-bar b {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #e2621f, #ff8c3a 60%, #ffd27a);
+    box-shadow: 0 0 10px rgb(255 140 58 / 0.7);
+    transform-origin: left;
+    transform: scaleX(var(--left));
+    transition: transform 0.25s ease;
+}
+.hx-bar span:last-child {
+    min-width: 2.6rem;
+    text-align: right;
+    color: #ffe6b8;
+}
+.hx-msg {
+    margin-top: 0.7rem;
+    min-height: 2.6em;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    color: var(--color-ink);
+}
+.hx-msg[data-broken] {
+    color: #ffd27a;
+}
+.hx-stage:not([data-live]) .hx-msg::before,
+.hx[data-live] .hx-stage[data-stage='0'] .hx-msg::before {
+    content: '';
+}
+
+/* The call: lead, buttons, note */
+.hx-lead {
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: var(--color-ink);
+    text-shadow: 0 1px 10px rgb(0 0 0 / 0.7);
+}
+.hx-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+.hx-note {
+    margin-top: 0.9rem;
+    font-size: 0.82rem;
+    color: var(--color-dim);
+}
+@media (min-width: 64rem) {
+    .hx-actions {
+        justify-content: flex-start;
+    }
+}
+.hx-cue {
+    display: none;
+}
+@media (min-width: 64rem) {
+    .hx-cue {
+        position: absolute;
+        left: 50%;
+        bottom: 0.9rem;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        translate: -50% 0;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--color-dim);
+        transition: color 0.2s ease;
+    }
+    .hx-cue:hover {
+        color: #ffd27a;
+    }
+    .hx-cue svg {
+        animation: hx-bob 2s ease-in-out infinite;
+    }
+}
+
+@keyframes hx-in {
+    from {
+        opacity: 0;
+    }
+}
+@keyframes hx-breathe {
+    50% {
+        opacity: 0.65;
+        transform: scale(0.96);
+    }
+}
+@keyframes hx-shake {
+    0% {
+        transform: translate3d(0, 0, 0) scale(0.985);
+    }
+    35% {
+        transform: translate3d(-5px, 2px, 0) rotate(-0.8deg) scale(0.99);
+    }
+    70% {
+        transform: translate3d(4px, -1px, 0) rotate(0.5deg);
+    }
+}
+@keyframes hx-break {
+    0% {
+        transform: scale(1);
+    }
+    8% {
+        transform: scale(1.06) rotate(1deg);
+    }
+    70% {
+        transform: scale(1.02);
+        opacity: 1;
+    }
+    88% {
+        transform: scale(0.8) translateY(8%);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+@keyframes hx-flash {
+    0% {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.3);
+    }
+}
+@keyframes hx-pop {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.6);
+    }
+    15% {
+        opacity: 1;
+        transform: translateY(-0.6rem) scale(1.1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-4.5rem) scale(1);
+    }
+}
+@keyframes hx-spark {
+    from {
+        transform: rotate(var(--a)) translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: rotate(var(--a)) translateX(3.2rem);
+        opacity: 0;
+    }
+}
+@keyframes hx-ember {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0);
+    }
+    10% {
+        opacity: 0.9;
+    }
+    80% {
+        opacity: 0.5;
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(3rem, -70svh, 0);
+    }
+}
+@keyframes hx-bob {
+    50% {
+        transform: translateY(3px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hx-glow,
+    .hx-hills,
+    .hx-cue svg {
+        animation: none;
+    }
+    .hx-body {
+        transform: none;
+    }
+    .hx-stone[data-broken] .hx-body,
+    .hx-body[data-shake] {
+        animation: none;
+    }
+}
+
+/* ---------- Twenty ages: the painting of each age behind a pinned screen ---------- */
+
+.ev {
+    position: relative;
+    height: calc(100svh + var(--steps) * 22svh);
+    background: #0c0907;
+    color: var(--color-ink);
+}
+.ev-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+}
+.ev-paint,
+.ev-paint img,
+.ev-shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.ev-paint {
+    z-index: -2;
+}
+.ev-paint img {
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.06);
+    transition:
+        opacity 0.7s ease,
+        transform 4s ease-out;
+}
+.ev-paint img[data-on] {
+    opacity: 1;
+    transform: scale(1);
+}
+.ev-shade {
+    z-index: -1;
+    background:
+        linear-gradient(90deg, rgb(12 9 7 / 0.88) 0%, rgb(12 9 7 / 0.55) 38%, transparent 70%),
+        linear-gradient(180deg, rgb(12 9 7 / 0.85) 0%, transparent 26%, transparent 58%, rgb(12 9 7 / 0.92) 100%);
+}
+.ev-frame {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    padding-top: calc(var(--bar) + 1.5rem);
+    padding-bottom: 1.25rem;
+}
+.ev-head h2,
+.ev-still h2 {
+    font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+    line-height: 1;
+}
+.ev-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-brand-soft);
+}
+.ev-eyebrow::before {
+    content: '';
+    width: 2.5rem;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-brand));
+    box-shadow: 0 0 8px var(--color-brand);
+}
+.ev-lead {
+    margin-top: 0.8rem;
+    max-width: 34rem;
+    color: var(--color-dim);
+}
+.ev-age {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    margin-top: auto;
+    animation: ev-in 0.55s ease both;
+}
+.ev-num {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 15vw, 12rem);
+    font-weight: 700;
+    line-height: 0.8;
+    color: transparent;
+    background: linear-gradient(180deg, #fff4dc, var(--c, #ffd27a) 60%, #8a4a1e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: drop-shadow(0 0.04em 0.12em rgb(0 0 0 / 0.6));
+}
+.ev-num small {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 0.13em;
+    letter-spacing: 0.3em;
+    color: var(--color-dim);
+    -webkit-text-fill-color: var(--color-dim);
+}
+.ev-info {
+    max-width: 30rem;
+    padding-bottom: 0.4rem;
+}
+.ev-tag {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-dim);
+}
+.ev-tag b {
+    padding: 0.15rem 0.5rem;
+    border: 1px solid rgb(255 210 122 / 0.6);
+    border-radius: 99px;
+    letter-spacing: 0.1em;
+    color: var(--color-brand-soft);
+    box-shadow: 0 0 12px rgb(255 140 58 / 0.35);
+}
+.ev-info h3 {
+    margin-top: 0.3rem;
+    font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+    line-height: 1.05;
+    color: #ffe6b8;
+    text-shadow: 0 2px 14px rgb(0 0 0 / 0.7);
+}
+.ev-tool {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.9rem;
+    font-weight: 600;
+}
+.ev-tool img {
+    width: 3.25rem;
+    height: 3.25rem;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 8px rgb(0 0 0 / 0.7));
+}
+.ev-tool span,
+.ev-workers {
+    display: flex;
+    flex-direction: column;
+}
+.ev small {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-dim);
+}
+.ev-workers {
+    flex-flow: row wrap;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+}
+.ev-workers small {
+    width: 100%;
+}
+.ev-workers span {
+    padding: 0.25rem 0.65rem;
+    border: 1px solid rgb(255 210 122 / 0.18);
+    border-radius: 99px;
+    background: rgb(20 16 13 / 0.6);
+    backdrop-filter: blur(4px);
+    font-size: 0.85rem;
+}
+.ev-ticks {
+    margin-top: clamp(1.25rem, 3svh, 2.25rem);
+}
+.ev-ticks ol {
+    display: grid;
+    grid-template-columns: repeat(var(--steps), 1fr);
+    gap: 0.25rem;
+}
+.ev-ticks button {
+    display: grid;
+    width: 100%;
+    justify-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0;
+    cursor: pointer;
+    color: var(--color-dim);
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+}
+.ev-ticks i {
+    width: 100%;
+    height: 4px;
+    border-radius: 99px;
+    background: rgb(255 255 255 / 0.14);
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+.ev-ticks button[data-past] i {
+    background: #a0522a;
+}
+.ev-ticks button[data-on] i {
+    background: linear-gradient(90deg, #ff8c3a, #ffd27a);
+    box-shadow: 0 0 10px #ff8c3a;
+}
+.ev-ticks button[data-on] {
+    color: #ffe6b8;
+}
+.ev-ticks button:hover {
+    color: var(--color-ink);
+}
+.ev-ticks button:focus-visible {
+    outline: 2px solid var(--color-brand-soft);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+.ev-deep {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--color-dim);
+}
+.ev-deep b {
+    color: var(--color-brand-soft);
+}
+@media (max-width: 39.99rem) {
+    .ev-ticks span {
+        display: none;
+    }
+    .ev-ticks ol {
+        gap: 0.15rem;
+    }
+    .ev-age {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    .ev-num {
+        font-size: 4.5rem;
+    }
+    .ev-num small {
+        display: inline;
+        margin-left: 0.5rem;
+        font-size: 0.2em;
+    }
+    .ev-lead {
+        font-size: 0.95rem;
+    }
+    .ev-shade {
+        background: linear-gradient(180deg, rgb(12 9 7 / 0.9) 0%, rgb(12 9 7 / 0.35) 30%, rgb(12 9 7 / 0.55) 52%, rgb(12 9 7 / 0.95) 80%);
+    }
+}
+@keyframes ev-in {
+    from {
+        opacity: 0;
+        transform: translateY(0.75rem);
+    }
+}
+
+/* reduced motion: the twenty ages as a grid */
+.ev-still {
+    height: auto;
+    padding-block: clamp(4rem, 7vw, 6rem);
+}
+.ev-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 1rem;
+    margin-top: 2.5rem;
+}
+.ev-grid li {
+    overflow: hidden;
+    border: 1px solid rgb(255 210 122 / 0.16);
+    border-radius: 0.5rem;
+    background: #1a1410;
+}
+.ev-grid img {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    object-fit: cover;
+}
+.ev-grid p {
+    padding: 0.7rem 0.8rem 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+}
+.ev-grid p b {
+    color: var(--c);
+}
+.ev-grid span {
+    display: block;
+    padding: 0.2rem 0.8rem 0.8rem;
+    font-size: 0.85rem;
+    color: var(--color-dim);
+}

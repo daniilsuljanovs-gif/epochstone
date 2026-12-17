@@ -1,0 +1,134 @@
+{
+    "_comment": "Epochstone economy, BRIEF 3. One file for the game (resources/js/game/epochstone/economy.ts) and the server (app/Services/Game/Economy.php). Shop prices live in site.config.php (game.items); effects of the shop items live here (shop).",
+    "age": {
+        "scale_base": 10,
+        "crust_base": 950000,
+        "crust_growth": 16,
+        "hand_built": 20
+    },
+    "workers": [
+        { "cost": 10, "dps": 0.5 },
+        { "cost": 120, "dps": 4.5 },
+        { "cost": 1500, "dps": 40 },
+        { "cost": 20000, "dps": 380 },
+        { "cost": 260000, "dps": 3600 }
+    ],
+    "cost_growth": 1.15,
+    "milestones": [10, 25, 50, 100, 150, 200, 250, 300],
+    "milestone_mult": 2,
+    "bulk": [1, 10, 100, "max"],
+    "tool": {
+        "base_cost": 8,
+        "cost_growth": 1.17,
+        "double_every": 25,
+        "dps_share": 0.01
+    },
+    "click": {
+        "max_per_second": 15,
+        "hold_per_second": 8
+    },
+    "echo": {
+        "per_echo": 0.02,
+        "long_memory_bonus": 0.25,
+        "gain_factor": 2,
+        "echo_chamber_bonus": 0.10,
+        "heart_seam_bonus": 0.5
+    },
+    "offline": {
+        "base_cap_hours": 2,
+        "night_shift_hours": 2,
+        "max_cap_hours": 12,
+        "efficiency": 0.5,
+        "patient_stone_bonus": 0.5,
+        "min_seconds": 60,
+        "max_crusts": 1
+    },
+    "heart_seam": {
+        "every": 10,
+        "crust_mult": 4,
+        "nodes": 5,
+        "hits_per_node": 30,
+        "node_mult": 1.5
+    },
+    "events": {
+        "fault_line": { "from_age": 1, "interval": [25, 45], "duration": 8, "click_mult": 10, "dps_seconds": 3 },
+        "geode": { "from_age": 3, "interval": [180, 300], "hits": 5, "window": 6, "dps_seconds": 60 },
+        "hardened_vein": { "from_age": 5, "window": [60, 300], "duration": 40, "dps_mult": 0.5, "click_mult": 2 },
+        "quake_night": { "from_age": 8, "window": [90, 360], "duration": 30, "mult": 3 },
+        "echo_spark": { "from_age": 10, "interval": 600, "echoes": 1, "per_day": 10, "duration": 10 }
+    },
+    "abilities": {
+        "fire_rush": { "duration": 15, "cooldown": 300, "click_mult": 5, "from_age": 2 },
+        "work_song": { "duration": 30, "cooldown": 480, "dps_mult": 3 },
+        "rockfall": { "duration": 0, "cooldown": 600, "dps_seconds": 60 },
+        "tireless_hands": { "duration": 60, "cooldown": 900, "auto_per_second": 10 }
+    },
+    "shop": {
+        "grip": { "click_pct": 25 },
+        "steady_hands": { "dps_pct": 10 },
+        "keen_eye": { "frequency_pct": 10, "extra_seconds": 1 },
+        "long_memory": { "echo_power_pct": 25 },
+        "night_shift": { "cap_hours": 2 },
+        "head_start": { "worker1_per_level": 10, "worker2_from_level": 4, "worker2_count": 10 },
+        "quarry_ledger": { "rubble_pct": 10 },
+        "patient_stone": { "offline_bonus": 0.5 },
+        "sharp_start": { "seconds": 90, "mult": 2 },
+        "echo_chamber": { "echo_bonus": 0.10 },
+        "time_flask": { "dps_seconds": 7200, "per_day": 3 }
+    },
+    "flint": {
+        "per_age_base": 10,
+        "daily_cap": 200
+    },
+    "season_points": {
+        "per_age_base": 10
+    },
+    "guild_rank": {
+        "log_mult": 2,
+        "offset": 4,
+        "min": 1,
+        "max": 50
+    },
+    "sync": {
+        "interval_seconds": 20,
+        "click_slack": 5,
+        "damage_slack": 1.05,
+        "elapsed_slack_seconds": 5,
+        "max_timescale": 400
+    },
+    "corridors": {
+        "age_1": [4, 8],
+        "ages_2_15": [5, 15],
+        "age_20": [8, 25],
+        "total_1_20_hours": [2, 4],
+        "age_25_max": 60,
+        "min_break_share": 0.25
+    },
+    "rivals": [
+        { "key": "redhand", "name": "Redhand Lodge", "style": "sprinter", "color": "#c4492f", "formula": "sprinter", "early_ages": 8, "early_hours": 6, "late_per_day": 0.6 },
+        { "key": "ninefold", "name": "Ninefold Brotherhood", "style": "steady", "color": "#8fa3b8", "formula": "steady", "hours_per_age": 3.5 },
+        { "key": "quiethammer", "name": "Quiet Hammer Co.", "style": "bursts", "color": "#7fae6b", "formula": "bursts", "block_hours": 4, "steps": [0, 0, 1, 2, 2] }
+    ],
+    "ages": [
+        { "n": 1, "name": "Age of Sticks", "tool": "Fire-hardened Stick", "group": "ancient", "material": "wood", "workers": ["Stick Beater", "Fire Keeper", "Stone Thrower", "Mammoth Hauler", "Drum Shaman"], "opens": "fault_line", "light": "#e0703a" },
+        { "n": 2, "name": "Age of Flint", "tool": "Knapped Handaxe", "group": "ancient", "material": "wood", "workers": ["Flint Knapper", "Fire-setter", "Bone Wedger", "Lever Clan", "Ochre Seer"], "opens": "fire_rush", "light": "#d9863f" },
+        { "n": 3, "name": "Age of Copper", "tool": "Copper Pick", "group": "ancient", "material": "metal", "workers": ["Copper Miner", "Charcoal Burner", "Ox Team", "Wedge Crew", "Ore Diviner"], "opens": "geode", "light": "#c97a4a" },
+        { "n": 4, "name": "Age of Bronze", "tool": "Bronze Maul", "group": "ancient", "material": "metal", "workers": ["Bronze Smith", "Wedge Driver", "Ramp Builder", "Chariot Hauler", "Temple Mason"], "opens": null, "light": "#d4a04a" },
+        { "n": 5, "name": "Age of Iron", "tool": "Iron Sledge", "group": "ancient", "material": "metal", "workers": ["Iron Quarryman", "Wet-wood Wedger", "Bellows Crew", "Sapper Cohort", "Smelting Hall"], "opens": "hardened_vein", "light": "#b8865a" },
+        { "n": 6, "name": "Age of Engines", "tool": "Pulley Crane Hook", "group": "classic", "material": "metal", "workers": ["Lever Engineer", "Battering Ram", "Treadwheel Crane", "Aqueduct Jet", "Geometers' Bureau"], "opens": null, "light": "#e2b55c" },
+        { "n": 7, "name": "Age of Keeps", "tool": "Mason's Pick", "group": "classic", "material": "metal", "workers": ["Guild Mason", "Trebuchet", "Waterwheel Hammer", "Cathedral Crew", "Alchemist"], "opens": null, "light": "#c9a86a" },
+        { "n": 8, "name": "Age of Powder", "tool": "Powder Charge", "group": "classic", "material": "metal", "workers": ["Powder Runner", "Bombard", "Sapper Tunnel", "Rocket Battery", "Powder Mill"], "opens": "quake_night", "light": "#e08a3c" },
+        { "n": 9, "name": "Age of Clockwork", "tool": "Clockwork Chisel", "group": "classic", "material": "metal", "workers": ["Gearwright", "Spring Ram", "Clocktower Hammer", "Automaton", "Royal Academy"], "opens": null, "light": "#d6a85a" },
+        { "n": 10, "name": "Age of Steam", "tool": "Steam Hammer", "group": "classic", "material": "metal", "workers": ["Stoker", "Steam Drill", "Rail Ram", "Pressure Boiler", "Ironworks"], "opens": "heart_seam", "light": "#c86f4a" },
+        { "n": 11, "name": "Age of Dynamite", "tool": "Blasting Cap", "group": "industrial", "material": "metal", "workers": ["Blaster", "Rock Drill Team", "Nitro Wagon", "Tunnel Shield", "Explosives Works"], "opens": null, "light": "#d45a3a" },
+        { "n": 12, "name": "Age of Lightning", "tool": "Arc Rod", "group": "industrial", "material": "energy", "workers": ["Lineman", "Arc Drill", "Dynamo Hall", "Tesla Coil", "Power Station"], "opens": null, "light": "#e8c66a" },
+        { "n": 13, "name": "Age of Combustion", "tool": "Jackhammer", "group": "industrial", "material": "metal", "workers": ["Jackhammer Crew", "Excavator", "Dump Truck Line", "Diesel Ram", "Quarry Company"], "opens": null, "light": "#c77a3a" },
+        { "n": 14, "name": "Age of the Atom", "tool": "Thermal Lance", "group": "industrial", "material": "energy", "workers": ["Thermal Lancer", "Ultrasonic Drill", "Reactor Heater", "Particle Cutter", "Atomic Lab"], "opens": null, "light": "#e0a050" },
+        { "n": 15, "name": "Age of Light", "tool": "Laser Cutter", "group": "industrial", "material": "energy", "workers": ["Laser Tech", "Mirror Array", "Ruby Beam", "Waterjet Rig", "Photon Foundry"], "opens": null, "light": "#e86a5a" },
+        { "n": 16, "name": "Age of Machines", "tool": "Servo Pick", "group": "future", "material": "energy", "workers": ["Drill Bot", "Swarm Drones", "Mining Mech", "Nano Etchers", "Machine Mind"], "opens": null, "light": "#c98a6a" },
+        { "n": 17, "name": "Age of Orbit", "tool": "Orbital Marker", "group": "future", "material": "energy", "workers": ["Satellite Spotter", "Kinetic Rod", "Orbital Mirror", "Elevator Hammer", "Orbital Yard"], "opens": null, "light": "#b08ac8" },
+        { "n": 18, "name": "Age of Fusion", "tool": "Plasma Torch", "group": "future", "material": "energy", "workers": ["Plasma Welder", "Fusion Bore", "Magnetic Ram", "Star Lamp", "Fusion Grid"], "opens": null, "light": "#d86ab0" },
+        { "n": 19, "name": "Age of Gravity", "tool": "Gravity Wedge", "group": "future", "material": "energy", "workers": ["Gravitic Engineer", "Tide Engine", "Mass Driver", "Graviton Press", "Well Array"], "opens": null, "light": "#9a7ad8" },
+        { "n": 20, "name": "Age of Stars", "tool": "Starforged Hammer", "group": "future", "material": "energy", "workers": ["Star Smith", "Comet Harness", "Solar Lens", "Nebula Forge", "Choir of Suns"], "opens": "heart_seam", "light": "#f2b544" }
+    ]
+}
